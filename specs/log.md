@@ -1,7 +1,7 @@
 ---
 title: log
 tags: cy, spec, core
-alias: cy log, the log, cy/chroma/log, cy/specs/chroma/log, cy time, time organ, cy/chroma/time, cy/specs/time, cy/specs/chroma/time
+alias: cy log, the log, cy/chroma/log, cy/specs/chroma/log
 crystal-type: spec
 crystal-domain: cyber
 status: draft
