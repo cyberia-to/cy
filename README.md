@@ -7,8 +7,8 @@ crystal-type: entity
 crystal-domain: cyber
 ---
 # cy
+
 cy is the agent of a robot: it holds the robot's neurons and their keys, keeps one book of their signals, admits every act, answers questions with a local model, and runs the other tools of the stack. it is one command and one library, and needs no display: it runs on a server, a phone, over ssh. [[cyb]] is cy whose terminal interface is extended to a graphical one: the application is built on the cy library.
-the mind over the book. cy acts for a [[neuron]]: it reads the [[cybergraph]] the neuron keeps, decides, proposes the next [[cyberlink]], speaks it as a [[signal]], holds what the neuron owns and keeps secret what must stay secret. it is one library and one command, and it runs anywhere a terminal opens — a server, a phone, over ssh. [[cyb]] is cy whose terminal interface is extended to a graphical one: the application is built on cy as its core and adds the window and the worlds.
 
 ## what it does
 
