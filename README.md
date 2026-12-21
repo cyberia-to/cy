@@ -30,11 +30,9 @@ each page of [`specs/`](specs/README.md) lists its commands, what they print and
 |---|---|
 | `specs/` | the contract of 0.1: one page per organ, all on one level |
 | `roadmap/` | what is not in 0.1, one page per question |
-| `tests/` | vectors every implementation passes: an old graph log, a vault with its phrase, a snapshot |
-| `rs/` | cy in Rust: one crate, its organs as folders — com, voice, sense, sigma, memory, soul, ward, vault, soma |
-| `cli/` | the `cy` command, depending on `../rs` |
-| `projects/` | the projects of cy |
 | `audit/` | the map of clauses to code and tests, and receipts |
+
+that is the whole folder today: the contract, the roadmap and the map. the code of 0.1 arrives beside them — `rs/`, cy in Rust, one crate with its organs as folders (com, voice, sense, sigma, memory, soul, ward, vault, soma); `cli/`, the `cy` command, depending on `../rs`; `tests/`, the vectors every implementation passes, an old graph log, a vault with its phrase and a snapshot among them; and `projects/`, the projects of cy. until the code moves here it sits in [[cyb]], mapped case by case in [`audit/map.md`](audit/map.md).
 
 ## the boundary
 
