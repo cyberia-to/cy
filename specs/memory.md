@@ -9,7 +9,7 @@ date: 2026-12-21
 ---
 # memory
 
-memory is the book: one durable [[cybergraph]] per home, holding the signals of every neuron the robot attaches or has received, and the texts of the words linked. everything else cy keeps — the soul's record, tasks, sealed vaults, the outcomes of acts — lives in the same [[bbg]] store. commands: `query`, `axons`, `state`, `snapshot` and `pull` of [[cy/specs/surface|surface]].
+memory is the book: one durable [[cybergraph]] per home, holding the signals of every neuron the robot attaches or has received, and the texts of the words linked. everything else cy keeps — the soul's record, tasks, sealed vaults, the outcomes of acts — lives in the same [[bbg]] store.
 
 ## terms
 
@@ -18,14 +18,24 @@ memory is the book: one durable [[cybergraph]] per home, holding the signals of 
 - energy — the total weight of links that touch a particle.
 - snapshot — every signal of the book, encoded as concatenated signal frames of [[foculus]]; what `snapshot FILE` writes and `pull FILE` reads.
 
-| command | prints |
-|---|---|
-| `query` | `particle energy`, one row per particle |
-| `query SCRIPT` | the table an [[inf]] script returns |
-| `axons` | `from to weight` |
-| `state` | `nodes axons signals` |
-| `snapshot FILE` | `signals N`; FILE is created and must not exist |
-| `pull FILE` | `observed N`, N the signals that were new |
+## commands
+
+| command | needs | prints |
+|---|---|---|
+| `query` | — | `particle energy`, one row per particle |
+| `query SCRIPT` | — | the table an [[inf]] script returns |
+| `axons` | — | `from to weight` |
+| `state` | — | `nodes axons signals` |
+| `snapshot FILE` | — | `signals N`; FILE is created and must not exist |
+| `pull FILE` | — | `observed N`, N the signals that were new; FILE at most 64 MiB |
+
+## files
+
+| path | is | cy writes it |
+|---|---|---|
+| `~/cyb/graph.log.bbg/` | the book: a [[bbg]] store with genesis `cyb/local-graph-session/v1`, shared with the [[cyb]] application | yes |
+| `~/cyb/graph.log` | the signal log of an older robot, at most 64 MiB; imported once | once: the path becomes a directory holding the old bytes as `source` |
+| `~/cyb/particles.jsonl` | the texts of an older robot; imported once | once, the same way |
 
 ## CY-MEM-1 · one book for every neuron
 

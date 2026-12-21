@@ -9,7 +9,7 @@ date: 2026-12-21
 ---
 # voice
 
-voice is the agent saying something: it turns links into one [[signal]] of the selected neuron, signs it and writes it into the book, as the act `native/signal` of [[cy/specs/ward|ward]]. commands: `link` of [[cy/specs/surface|surface]].
+voice is the agent saying something: it turns links into one [[signal]] of the selected neuron, signs it and writes it into the book, as the act `native/signal` of [[cy/specs/ward|ward]].
 
 ## terms
 
@@ -17,15 +17,18 @@ voice is the agent saying something: it turns links into one [[signal]] of the s
 - tip — the next step of a neuron's chain and the hash of its last signal; a new signal names both.
 - author — every link of a signal is the attachment's neuron; the signal's network is the attachment's network.
 
-| command | prints |
-|---|---|
-| `link A B` | `signal HASH`, HASH 64 hex |
+## commands
+
+| command | needs | prints |
+|---|---|---|
+| `link WORD WORD` | a control attachment selected | `signal HASH`, HASH 64 hex |
 
 ## CY-VOICE-1 · a signal follows the last one
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
 | CY-VOICE-1.1 | positive | alice with no signals | `link a b`, `link b c` | `cy log` shows steps 0 and 1; the second names the first's hash as its predecessor |
+| CY-VOICE-1.2 | positive | alice in an empty book | `link cat dog` | prints `signal HASH`; `axons` prints one row `H(cat) H(dog) 1`; `state` prints `2 1 1` |
 
 ## CY-VOICE-2 · a signal is its attachment's
 
@@ -33,6 +36,7 @@ voice is the agent saying something: it turns links into one [[signal]] of the s
 |---|---|---|---|---|
 | CY-VOICE-2.1 | positive | alice on network N selected | `link a b` | the signal's neuron is alice's, its network N; `cy snapshot` holds its exact bytes |
 | CY-VOICE-2.2 | negative | a prepared signal whose link names bob as author, alice selected | it is published | refused; the book is unchanged |
+| CY-VOICE-2.3 | negative | an empty home | `link cat dog` | status 1; stderr `cy: no selected attachment; use cy neuron`; no key file is created |
 
 ## CY-VOICE-3 · a lost result is looked up, not repeated
 

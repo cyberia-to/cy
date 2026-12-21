@@ -7,14 +7,13 @@ crystal-domain: cyber
 ---
 # cy specifications
 
-the contract of cy 0.1. [surface](surface.md) is the whole interface: every command, what it prints, the exit status, the environment, the home and the constants. each other page says what must hold behind the commands of one organ, as clauses with ids and cases with concrete inputs and outputs. which code and which test close a case is [`audit/map.md`](../audit/map.md). what is not in 0.1 is in [`roadmap/`](../roadmap/).
+the contract of cy 0.1, one page per organ of the [[cy/specs/anatomy|anatomy]]. each page has the same parts: terms, its commands with what they need and print, the files of the home it owns, its formats and bounds, and its clauses with cases on concrete inputs and outputs. what is common to every command — invocation, output, exit status, environment — is [com](com.md). which code and which test close a case is [`audit/map.md`](../audit/map.md). what is not in 0.1 is in [`roadmap/`](../roadmap/).
 
 | page | what | commands |
 |---|---|---|
-| [surface](surface.md) | the interface | all |
 | [agent](agent.md) | what cy is, the library, the boundary with cyb | — |
 | [anatomy](anatomy.md) | the organs and which are in 0.1 | — |
-| [com](com.md) | the session, the door to the tools, the registry | `tools`, `install`, `cy TOOL` |
+| [com](com.md) | the one input: invocation, output, exit status, environment, the door to the tools | `help`, `tools`, `install`, `cy TOOL` |
 | [voice](voice.md) | a signal of the neuron | `link` |
 | [memory](memory.md) | the book | `query`, `axons`, `state`, `snapshot`, `pull` |
 | [log](log.md) | the book in order | `log` |

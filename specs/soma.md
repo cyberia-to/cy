@@ -9,7 +9,7 @@ date: 2026-12-21
 ---
 # soma
 
-soma answers questions with a model on the robot's own machine, as durable tasks: a task survives the process, is driven to an answer, and is owned by one neuron. the model runs through [[glia]]; the engine of tasks is [[soma]]'s kernel; cy and the [[cyb]] chat drive the same tasks in the same book. commands: the `task` rows of [[cy/specs/surface|surface]].
+soma answers questions with a model on the robot's own machine, as durable tasks: a task survives the process, is driven to an answer, and is owned by one neuron. the model runs through [[glia]]; the engine of tasks is [[soma]]'s kernel; cy and the [[cyb]] chat drive the same tasks in the same book.
 
 ## terms
 
@@ -26,14 +26,18 @@ soma answers questions with a model on the robot's own machine, as durable tasks
 | session deadline | 600 s; the task stays when it passes |
 | recall | at most 3 earlier exchanges of the same neuron |
 
-| command | prints |
-|---|---|
-| `task ask TEXT` | stderr `task ID`, then the answer on stdout |
-| `task list` | a JSON array of tasks |
-| `task show TASK` | `{"task":…,"status":S,"observations":[…]}` |
-| `task run TASK` | the answer |
-| `task cancel TASK REV` · `steer TASK REV TEXT` | the control as JSON |
-| `task recover` | the resumed admissions as JSON |
+## commands
+
+| command | needs | prints |
+|---|---|---|
+| `task ask TEXT` | a control attachment and a model | stderr `task ID`, then the answer on stdout |
+| `task list` | — | a JSON array of tasks |
+| `task show TASK` | — | `{"task":…,"status":S,"observations":[…]}` |
+| `task run TASK` | a control attachment | the answer |
+| `task cancel TASK REV` · `steer TASK REV TEXT` | a control attachment | the control as JSON |
+| `task recover` | a control attachment | the resumed admissions as JSON |
+
+every `task` verb takes `--attachment ATTACHMENT` before it; the selected attachment is the default.
 
 ## CY-SOMA-1 · a task survives the process
 

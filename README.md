@@ -22,13 +22,13 @@ the mind over the book. cy acts for a [[neuron]]: it reads the [[cybergraph]] th
 | the mind: tasks of a local model, schedules | `cy task` | [soma](specs/soma.md), [plan](specs/plan.md) |
 | the command: one input and the door to the stack | `cy`, `cy tools`, `install`, `cy TOOL` | [com](specs/com.md) |
 
-every command, its output and its exit status: [surface](specs/surface.md). what is not in 0.1: [`roadmap/`](roadmap/).
+each page of [`specs/`](specs/README.md) lists its commands, what they print and its cases; what is common to all commands is [com](specs/com.md). what is not in 0.1: [`roadmap/`](roadmap/).
 
 ## the folder
 
 | path | holds |
 |---|---|
-| `specs/` | the contract of 0.1: the surface and one page per organ, all on one level |
+| `specs/` | the contract of 0.1: one page per organ, all on one level |
 | `roadmap/` | what is not in 0.1, one page per question |
 | `tests/` | vectors every implementation passes: an old graph log, a vault with its phrase, a snapshot |
 | `rs/` | cy in Rust: one crate, its organs as folders — com, voice, sense, sigma, memory, soul, ward, vault, soma |

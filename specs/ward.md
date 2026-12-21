@@ -9,7 +9,7 @@ date: 2026-12-21
 ---
 # ward
 
-ward decides whether one act may happen, and makes it happen at most once. every effect cy has on the world goes through it. commands: `neuron actions` and `neuron result` of [[cy/specs/surface|surface]]; every write command passes through it.
+ward decides whether one act may happen, and makes it happen at most once. every effect cy has on the world goes through it.
 
 ## terms
 
@@ -27,6 +27,13 @@ ward decides whether one act may happen, and makes it happen at most once. every
 - the act is signed over H(`cyb/robot-action/1`, act) by the key of its attachment.
 
 an act is admitted with its attachment, the attachment's revision and its exact arguments; when it runs, the attachment must still be `attached` at that revision, with access `control`.
+
+## commands
+
+| command | needs | prints |
+|---|---|---|
+| `neuron actions [AFTER]` | — | JSON `{after, next, actions}`: one page of admitted acts after AFTER |
+| `neuron result REQUEST` | — | JSON `{request, action, state, outcome}`, state `admitted`, `unknown` or `completed` |
 
 ## CY-WARD-1 · one request, one act
 

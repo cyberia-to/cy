@@ -8,14 +8,16 @@ status: draft
 ---
 # plan — the future
 
-the plan is what the agent will do without being asked: schedules of [[cy/specs/soma|soma]] tasks. a schedule is a task input with the times it falls due; each time it falls due, one task is admitted under the attachment the schedule was made with. commands: `task schedule`, `task schedules`, `task enable` and `task due` of [[cy/specs/surface|surface]].
+the plan is what the agent will do without being asked: schedules of [[cy/specs/soma|soma]] tasks. a schedule is a task input with the times it falls due; each time it falls due, one task is admitted under the attachment the schedule was made with.
 
-| command | prints |
-|---|---|
-| `task schedule FILE` | the schedule id; FILE is a schedule of [[soma]]'s kernel in JSON, at most 8 MiB |
-| `task schedules` | a JSON array of schedules with their occurrences |
-| `task enable SCHEDULE OCCURRENCE true\|false` | the occurrence as JSON |
-| `task due [TIME]` | the tasks admitted for occurrences due at TIME, as JSON |
+## commands
+
+| command | needs | prints |
+|---|---|---|
+| `task schedule FILE` | a control attachment | the schedule id; FILE is a schedule of [[soma]]'s kernel in JSON, at most 8 MiB |
+| `task schedules` | — | a JSON array of schedules with their occurrences |
+| `task enable SCHEDULE OCCURRENCE true\| a control attachment |false` | the occurrence as JSON |
+| `task due [TIME]` | a control attachment | the tasks admitted for occurrences due at TIME, as JSON |
 
 cy 0.1 has no daemon: occurrences are admitted when `cy task due [TIME]` runs — by hand, from cron or launchd — or while the [[cyb]] application is open. TIME is unix seconds, now by default.
 

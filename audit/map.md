@@ -11,18 +11,6 @@ one row per case of `specs/`. code and test are paths in cyb at `salvage/2026091
 
 | requirement | code | test | proof | state |
 |---|---|---|---|---|
-| CY-SURF-1.1 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs unknown_commands_never_execute_path_program_or_open_graph` | — | open |
-| CY-SURF-1.2 | — | — | — | open |
-| CY-SURF-1.3 | — | — | — | open |
-| CY-SURF-2.1 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs help_and_registry_distinguish_runtime_from_robot_attachments_without_custody` | — | open |
-| CY-SURF-2.2 | — | — | — | open |
-| CY-SURF-2.3 | `cli/src/main.rs` | `cli/tests/registry.rs headless_attachments_drive_signed_authorship_and_watch_only_views_need_no_key` | — | open |
-| CY-SURF-3.1 | — | — | — | open |
-| CY-SURF-3.2 | — | — | — | open |
-| CY-SURF-3.3 | — | — | — | open |
-| CY-SURF-3.4 | — | — | — | open |
-| CY-SURF-4.1 | — | — | — | open |
-| CY-SURF-4.2 | — | — | — | open |
 | CY-AGENT-1.1 | — | — | — | open |
 | CY-AGENT-1.2 | — | — | — | open |
 | CY-AGENT-2.1 | — | — | — | open |
@@ -31,20 +19,28 @@ one row per case of `specs/`. code and test are paths in cyb at `salvage/2026091
 | CY-AGENT-4.1 | — | — | — | open |
 | CY-AGENT-4.2 | — | — | — | open |
 | CY-AGENT-4.3 | — | — | — | open |
-| CY-COM-1.1 | `cli/src/main.rs` | `cli/tests/registry.rs empty_repl_can_manage_attachments_without_an_ambient_identity` | — | open |
-| CY-COM-1.2 | `shell/src/worlds/com/mod.rs` | `shell/src/worlds/com/host_tests.rs submitted_without_identity_cannot_borrow_a_later_selection` | — | open |
-| CY-COM-1.3 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs repl_survives_tool_failures_without_selected_neuron` | — | open |
-| CY-COM-2.1 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs runtime_dispatch_preserves_arguments_and_exit_status_without_opening_graph` | — | open |
-| CY-COM-2.2 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs missing_unexecutable_and_signalled_tools_fail_with_distinct_codes` | — | open |
-| CY-COM-2.3 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs registered_alias_and_success_status_are_preserved` | — | open |
-| CY-COM-2.4 | — | — | — | open |
-| CY-COM-3.1 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs install_runtime_builds_neuron_cli_and_links_actual_neuron_binary` | — | open |
-| CY-COM-3.2 | `cli/src/main.rs` | — | — | open |
-| CY-COM-3.3 | — | — | — | open |
-| CY-COM-4.1 | `core/src/robot/host.rs` | — | — | open |
+| CY-COM-1.1 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs unknown_commands_never_execute_path_program_or_open_graph` | — | open |
+| CY-COM-1.2 | — | — | — | open |
+| CY-COM-1.3 | — | — | — | open |
+| CY-COM-1.4 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs help_and_registry_distinguish_runtime_from_robot_attachments_without_custody` | — | open |
+| CY-COM-2.1 | `cli/src/main.rs` | `cli/tests/registry.rs empty_repl_can_manage_attachments_without_an_ambient_identity` | — | open |
+| CY-COM-2.2 | `shell/src/worlds/com/mod.rs` | `shell/src/worlds/com/host_tests.rs submitted_without_identity_cannot_borrow_a_later_selection` | — | open |
+| CY-COM-2.3 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs repl_survives_tool_failures_without_selected_neuron` | — | open |
+| CY-COM-3.1 | — | — | — | open |
+| CY-COM-3.2 | — | — | — | open |
+| CY-COM-3.3 | `core/src/robot/host.rs` | — | — | open |
+| CY-COM-4.1 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs runtime_dispatch_preserves_arguments_and_exit_status_without_opening_graph` | — | open |
+| CY-COM-4.2 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs missing_unexecutable_and_signalled_tools_fail_with_distinct_codes` | — | open |
+| CY-COM-4.3 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs registered_alias_and_success_status_are_preserved` | — | open |
+| CY-COM-4.4 | — | — | — | open |
+| CY-COM-5.1 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs install_runtime_builds_neuron_cli_and_links_actual_neuron_binary` | — | open |
+| CY-COM-5.2 | `cli/src/main.rs` | — | — | open |
+| CY-COM-5.3 | — | — | — | open |
 | CY-VOICE-1.1 | `core/src/graph_session.rs` | `core/src/graph_session.rs links_chain_across_signals` | — | open |
+| CY-VOICE-1.2 | — | — | — | open |
 | CY-VOICE-2.1 | `core/src/robot/signal.rs` | `core/tests/robot_registry.rs canonical_signal_is_bound_to_selected_network_and_reconciles_from_native_history` | — | open |
 | CY-VOICE-2.2 | `core/src/robot/signal.rs` | — | — | open |
+| CY-VOICE-2.3 | — | — | — | open |
 | CY-VOICE-3.1 | `core/src/robot/signal.rs` | `core/tests/robot_registry.rs canonical_signal_is_bound_to_selected_network_and_reconciles_from_native_history` | — | open |
 | CY-MEM-1.1 | `core/src/graph_session.rs` | `core/tests/graph_migration.rs native_and_neuron_publish_into_one_database_without_clobbering` | — | open |
 | CY-MEM-1.2 | `core/src/graph_session.rs` | `core/tests/graph_migration.rs native_and_neuron_publish_into_one_database_without_clobbering` | — | open |
@@ -61,6 +57,7 @@ one row per case of `specs/`. code and test are paths in cyb at `salvage/2026091
 | CY-LOG-1.1 | `shell/src/worlds/com/mod.rs` | — | — | open |
 | CY-LOG-1.2 | — | — | — | open |
 | CY-LOG-1.3 | — | — | — | open |
+| CY-LOG-1.4 | — | — | — | open |
 | CY-SIGMA-1.1 | — | — | — | open |
 | CY-SIGMA-1.2 | — | — | — | open |
 | CY-SIGMA-1.3 | `core/src/money.rs` | `core/src/money.rs open_balance_requires_grade4` | — | open |
@@ -91,9 +88,10 @@ one row per case of `specs/`. code and test are paths in cyb at `salvage/2026091
 | CY-PLAN-1.3 | — | — | — | open |
 | CY-SOUL-1.1 | `core/src/robot.rs` | `core/tests/robot_registry.rs attachments_selection_and_history_survive_restart_without_a_robot_key` | — | open |
 | CY-SOUL-1.2 | `core/src/robot/host.rs` | `cli/tests/registry.rs empty_repl_can_manage_attachments_without_an_ambient_identity` | — | open |
-| CY-SOUL-2.1 | `core/src/robot.rs` | `core/tests/robot_registry.rs attachments_selection_and_history_survive_restart_without_a_robot_key` | — | open |
-| CY-SOUL-2.2 | — | — | — | open |
+| CY-SOUL-2.1 | — | — | — | open |
+| CY-SOUL-2.2 | `core/src/robot.rs` | `core/tests/robot_registry.rs attachments_selection_and_history_survive_restart_without_a_robot_key` | — | open |
 | CY-SOUL-2.3 | — | — | — | open |
+| CY-SOUL-2.4 | — | — | — | open |
 | CY-SOUL-3.1 | `core/src/robot.rs` | `cli/tests/registry.rs headless_attachments_drive_signed_authorship_and_watch_only_views_need_no_key` | — | open |
 | CY-SOUL-3.2 | — | — | — | open |
 | CY-SOUL-4.1 | `core/src/robot.rs` | `core/tests/native_outbox.rs exact_retransmission_is_scoped_and_never_grants_generic_or_revoked_work` | — | open |
@@ -140,4 +138,4 @@ one row per case of `specs/`. code and test are paths in cyb at `salvage/2026091
 | CY-SENSE-4.2 | `core/src/native_mirror.rs` | `core/tests/native_mirror.rs malformed_tail_is_rejected_before_any_prefix_and_networks_have_independent_cursors` | — | open |
 | CY-SENSE-4.3 | `core/src/native_mirror.rs` | `core/tests/native_mirror.rs full_history_preserves_signal_proof_and_payment_without_executing_host_credit` | — | open |
 
-128 rows; 78 name a test that exists, the rest are tests to write. counted from the table above on 2026-12-21.
+126 rows; 77 name a test that exists, the rest are tests to write. counted from the table above on 2026-12-21. where the specs differ from the September code: [september](september.md).

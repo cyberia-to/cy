@@ -9,7 +9,7 @@ date: 2026-12-21
 ---
 # the agent
 
-cy is the agent of a robot: it holds the robot's neurons and their keys, keeps one book of their signals, admits every act, answers questions with a local model, and runs the other tools of the stack. it has two faces over the same home: the command `cy`, specified by [[cy/specs/surface|surface]], and the Rust library `cy`, which the [[cyb]] application is built on. cyb is cy whose terminal interface is extended to a graphical one.
+cy is the agent of a robot: it holds the robot's neurons and their keys, keeps one book of their signals, admits every act, answers questions with a local model, and runs the other tools of the stack. it has two faces over the same home: the command `cy`, whose commands are listed on the page of each organ and whose common rules are [[cy/specs/com|com]], and the Rust library `cy`, which the [[cyb]] application is built on. cyb is cy whose terminal interface is extended to a graphical one.
 
 ## terms
 
@@ -25,7 +25,7 @@ one crate, `cy`, with one module per organ of the [[cy/specs/anatomy|anatomy]]: 
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-AGENT-1.1 | positive | a Linux machine over ssh, `DISPLAY` and `WAYLAND_DISPLAY` unset | the cases of [[cy/specs/surface\|surface]] run | none fails for want of a display |
+| CY-AGENT-1.1 | positive | a Linux machine over ssh, `DISPLAY` and `WAYLAND_DISPLAY` unset | the cases of every page run | none fails for want of a display |
 | CY-AGENT-1.2 | negative | the `cy` binary's crate | `cargo tree -e normal --prefix none` | no line names bevy, winit, wry, mir or prysm |
 
 ## CY-AGENT-2 · cy depends on nothing above it

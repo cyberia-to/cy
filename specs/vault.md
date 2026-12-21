@@ -9,7 +9,23 @@ date: 2026-12-21
 ---
 # vault
 
-vault keeps the secrets: the key file of each neuron and each neuron's sealed vault of named entries. a key is used only inside an act [[cy/specs/ward|ward]] admitted. commands: `neuron create`, `neuron attach` and `neuron private-status` of [[cy/specs/surface|surface]]; `notes` reads and writes through it.
+vault keeps the secrets: the key file of each neuron and each neuron's sealed vault of named entries. a key is used only inside an act [[cy/specs/ward|ward]] admitted.
+
+## commands
+
+| command | needs | prints |
+|---|---|---|
+| `neuron private-status` | a control attachment selected | JSON `{entries, revision, encrypted_head}` of its sealed vault |
+
+the key files are made by `neuron create` and read by `neuron attach` of [[cy/specs/soul|soul]]; `notes` of [[cy/specs/sigma|sigma]] reads and writes the sealed vault.
+
+## files
+
+| path | is | cy writes it |
+|---|---|---|
+| `~/cyb/keys/NAME.mnemonic` | the key of one neuron; NAME is 1 to 64 of `A–Z a–z 0–9 - _` | once, created exclusively by `neuron create` |
+| `~/cyb/mnemonic`, `~/cyb/spell` | keys of older robots; attached when the home opens | never |
+| `~/cyb/vault.enc` | the sealed vault of an older robot; imported once | once: the path becomes a directory holding the old bytes as `source` |
 
 ## formats
 
@@ -23,6 +39,7 @@ vault keeps the secrets: the key file of each neuron and each neuron's sealed va
 | sealed vault | one per neuron, in the book; at most 4096 entries, 128-byte names and kinds, 64 KiB per value, 8 MiB in all |
 
 the vector `tests/vault/` holds a phrase, its neuron, its vault key (`ace064a3…`) and an old `vault.enc` with its entries.
+
 
 ## CY-VAULT-1 · a key file is created once and never replaced
 

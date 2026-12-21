@@ -9,7 +9,7 @@ date: 2026-12-21
 ---
 # sigma
 
-sigma is what a neuron holds and how it pays. in cy 0.1 every amount comes from the book: what the neuron received and paid, as signals the book holds. commands: `balance`, `send` and `notes` of [[cy/specs/surface|surface]]. a payment is an act of [[cy/specs/ward|ward]], kind `native/pay`.
+sigma is what a neuron holds and how it pays. in cy 0.1 every amount comes from the book: what the neuron received and paid, as signals the book holds. a payment is an act of [[cy/specs/ward|ward]], kind `native/pay`.
 
 ## terms
 
@@ -18,14 +18,18 @@ sigma is what a neuron holds and how it pays. in cy 0.1 every amount comes from 
 - payment — one signal of the payer that moves an amount of one token to one or more neurons, with a proof the payee checks and a nullifier spent once.
 - private note — a note of [[foculus]]'s private pool held encrypted in the neuron's sealed vault. at most 32 notes and 64 receipts; an import file is a JSON array of notes, at most 64 KiB.
 
-| command | prints |
-|---|---|
-| `balance [TOKEN]` | `token amount height` |
-| `send NEURON TOKEN AMOUNT` | `signal HASH` |
-| `notes status` | `{"available":[NOTE…],"receipts":[…]}` |
-| `notes import FILE` | `{"request":R,"status":"imported"}` |
-| `notes spend NOTE NEURON AMOUNT` | stderr `private request R` first, then `{"request":R,"signal":HASH,"status":"locally committed"}` |
-| `notes reconcile R` | `{"request":R,"status":S}`, S one of `Imported`, `Pending`, `Committed`, `NotCommitted` |
+## commands
+
+| command | needs | prints |
+|---|---|---|
+| `balance [TOKEN]` | a selected attachment | `token amount height` |
+| `send NEURON TOKEN AMOUNT` | a control attachment | `signal HASH` |
+| `notes status` | a control attachment | `{"available":[NOTE…],"receipts":[…]}` |
+| `notes import FILE` | a control attachment | `{"request":R,"status":"imported"}` |
+| `notes spend NOTE NEURON AMOUNT` | a control attachment | stderr `private request R` first, then `{"request":R,"signal":HASH,"status":"locally committed"}` |
+| `notes reconcile R` | a control attachment | `{"request":R,"status":S}`, S one of `Imported`, `Pending`, `Committed`, `NotCommitted` |
+
+every `notes` verb takes `--attachment ATTACHMENT` before it; the selected attachment is the default.
 
 ## CY-SIGMA-1 · a balance is what the book proves
 

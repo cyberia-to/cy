@@ -11,6 +11,14 @@ date: 2026-12-21
 
 sense carries the robot's acts to a network and brings other histories in. in cy 0.1 it has no command of its own: books meet by file through `snapshot` and `pull` of [[cy/specs/memory|memory]], and delivery to a node is a function of the cy library that the [[cyb]] application drives. the transport is HTTP to a [[cybernode]] node; [[radio]] between two robots is [[cy/roadmap/wire|wire]].
 
+only `native/signal` and `native/pay` acts leave the robot. each attachment has a cursor over its acts, read in pages of at most 64; it moves past an act only when the act has an accepted receipt.
+
+## files
+
+| path | is | cy writes it |
+|---|---|---|
+| `~/cyb/relayed`, `~/cyb/synced` | the delivery marks of an older robot; kept, never trusted | never |
+
 ## formats
 
 | thing | name | holds |
@@ -22,8 +30,6 @@ sense carries the robot's acts to a network and brings other histories in. in cy
 | receipt | H(`cyb/native-delivery/1`, network, neuron, request) | profile, neuron, network, request, envelope hash, the node's request id |
 | remote history page | `neuron/native-history/1` | at most 16 entries |
 | observation | `cyb/native-observation/1` | one per network: how far its history was mirrored |
-
-only `native/signal` and `native/pay` acts leave the robot. each attachment has a cursor over its acts, read in pages of at most 64; it moves past an act only when the act has an accepted receipt.
 
 ## CY-SENSE-1 · a write goes only to its pinned network
 

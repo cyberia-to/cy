@@ -9,7 +9,7 @@ date: 2026-12-21
 ---
 # soul
 
-the soul is the robot's record of who it acts as: a name, the attachments, and the one selected. it lives in the book; it holds no key. commands: the `neuron` and `id` rows of [[cy/specs/surface|surface]].
+the soul is the robot's record of who it acts as: a name, the attachments, and the one selected. it lives in the book; it holds no key.
 
 ## terms
 
@@ -20,7 +20,28 @@ the soul is the robot's record of who it acts as: a name, the attachments, and t
 - revision — a counter of the attachment, one up with every change to it.
 - selected — the attachment a command acts as when it names none.
 
-## the record
+## commands
+
+| command | needs | prints |
+|---|---|---|
+| `id` | a selected attachment | `field value` rows: `neuron`, `pubkey` (`-` when watching), `address` |
+| `neuron list` | — | `attachment subject network access state revision selected`; with `--json` the record |
+| `neuron create NAME [NETWORK]` | — | `attachment ID`; a new key file, see [[cy/specs/vault\|vault]] |
+| `neuron attach FILE [NETWORK]` | a key file | `attachment ID` |
+| `neuron watch NEURON NETWORK` | — | `attachment ID` |
+| `neuron use ATTACHMENT` | — | `selected ID` |
+| `neuron suspend\|resume\|revoke\|detach ATTACHMENT` | — | `ATTACHMENT STATE` |
+| `neuron name NAME` | — | `name NAME` |
+
+a new attachment carries the device label `CYB_DEVICE`, `local-device` when unset.
+
+## files
+
+| path | is | cy writes it |
+|---|---|---|
+| `~/cyb/name` | the name of a robot older than the record; imported once | never |
+
+## formats
 
 one record per home, `cyb/robot-registry/1`, canonical JSON, at most 8 MiB:
 
@@ -44,9 +65,10 @@ one record per home, `cyb/robot-registry/1`, canonical JSON, at most 8 MiB:
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-SOUL-2.1 | positive | an empty home | `neuron create alice`, `neuron create bob`, `neuron use` alice's id, `link a b` | two rows with different ids and subjects; the signal's neuron in `cy log` is alice's |
-| CY-SOUL-2.2 | positive | `keys/alice.mnemonic` attached | `neuron attach ~/cyb/keys/alice.mnemonic` again | still one row for alice, its revision one higher |
-| CY-SOUL-2.3 | positive | alice attached | `neuron attach ~/cyb/keys/alice.mnemonic N2` | a second row: alice on N2, its own id |
+| CY-SOUL-2.1 | positive | an empty home | `neuron create alice` | status 0; prints `attachment ID`; `neuron list` shows one row: state `attached`, access `control`, selected `*` |
+| CY-SOUL-2.2 | positive | an empty home | `neuron create alice`, `neuron create bob`, `neuron use` alice's id, `link a b` | two rows with different ids and subjects; the signal's neuron in `cy log` is alice's |
+| CY-SOUL-2.3 | positive | `keys/alice.mnemonic` attached | `neuron attach ~/cyb/keys/alice.mnemonic` again | still one row for alice, its revision one higher |
+| CY-SOUL-2.4 | positive | alice attached | `neuron attach ~/cyb/keys/alice.mnemonic N2` | a second row: alice on N2, its own id |
 
 ## CY-SOUL-3 · watching needs no key
 
