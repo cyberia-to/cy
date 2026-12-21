@@ -16,7 +16,7 @@ soma answers questions with a model on the robot's own machine, as durable tasks
 - task — a question of one attachment, with the model, the workspace and the tools fixed when it is asked. it has a 64-hex id and a control revision, one up with every control.
 - control — `cancel` or `steer`, naming the revision it acts on.
 - workspace — the current directory of `cy task ask`, resolved to its canonical path.
-- tool — a function the model may call. cy 0.1 has two: `workspace.read PATH` returns a file under the workspace; `text.hash TEXT` returns its hemera hash.
+- tool — a function the model may call, named with the hash of its schema: `workspace.read PATH` returns a file under the workspace; `text.hash TEXT` returns its hemera hash; `graph.query SCRIPT` runs an [[inf]] script over the book; `graph.link FROM TO` makes a link through [[cy/specs/voice|voice]] as an unasked act of [[cy/specs/ward|ward]]. a task calls only the tools of its list.
 
 | parameter of `ask` | value |
 |---|---|
@@ -36,6 +36,10 @@ soma answers questions with a model on the robot's own machine, as durable tasks
 | `task run TASK` | a control attachment | the answer |
 | `task cancel TASK REV` · `steer TASK REV TEXT` | a control attachment | the control as JSON |
 | `task recover` | a control attachment | the resumed admissions as JSON |
+| `task submit FILE` | a control attachment | the task id; FILE is a full task input of [[soma]]'s kernel in JSON, at most 8 MiB |
+| `task model TASK REV FILE` | a control attachment | the control as JSON; the model file for the rest of the task |
+| `task context TASK REV FILE` | a control attachment | the control as JSON; FILE replaces the whole context manifest |
+| `task prepared` | — | the admissions not yet placed, as JSON |
 
 every `task` verb takes `--attachment ATTACHMENT` before it; the selected attachment is the default.
 
@@ -80,5 +84,21 @@ every `task` verb takes `--attachment ATTACHMENT` before it; the selected attach
 |---|---|---|---|---|
 | CY-SOMA-6.1 | positive | alice told the model "my cat is Tom" in an earlier task | alice asks "what is my cat's name" | the earlier exchange is in the model's context |
 | CY-SOMA-6.2 | negative | bob said it | alice asks | it is not in the context |
+
+
+## CY-SOMA-7 · the graph tools
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-SOMA-7.1 | positive | a book with cat→dog, a model that calls `graph.query` for the links of cat | `task ask "what is linked from cat"` | the answer names dog |
+| CY-SOMA-7.2 | positive | `signal = true` in `[unasked]`, a model that calls `graph.link question answer` | the task runs | a signal of the task's neuron holds the link |
+| CY-SOMA-7.3 | negative | the default declaration | a model calls `graph.link` | the act is `pending`; nothing is linked until `neuron approve` |
+
+## CY-SOMA-8 · manifests
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-SOMA-8.1 | positive | the same input file | `task submit FILE` twice | one task |
+| CY-SOMA-8.2 | negative | a context file of 8 MiB + 1 | `task context ID REV FILE` | status 1; the task is unchanged |
 
 [[cy/specs/plan|plan]] schedules tasks · [[cy/specs/ward|ward]] admits their tool calls

@@ -31,7 +31,7 @@ with no arguments cy reads lines until end of input or `quit`; each line has the
 
 ## output
 
-off a terminal the output is for programs: no colour, no banner, no alignment. a read prints tab-separated rows under one header row, so `cy log | from tsv` in [[nushell]] is a table; a write prints one line `KEY VALUE`; a command whose page says JSON prints one JSON object per line. a particle prints as its text when the book holds one and as 64 hex digits otherwise; off a terminal always as hex. an error is one line `cy: MESSAGE` on standard error. a secret is never printed.
+off a terminal the output is for programs: no colour, no banner, no alignment. a read prints tab-separated rows under one header row, so `cy log | from tsv` in [[nushell]] is a table; a write prints one line `KEY VALUE`; a command whose page says JSON prints one JSON object per line. a particle prints as its text when the book holds one and as 64 hex digits otherwise; off a terminal always as hex. an error is one line `cy: MESSAGE` on standard error. a secret is never printed, except the value `vault get` is asked for.
 
 ## exit status
 
@@ -74,14 +74,14 @@ the tools cy runs are the rows of one file shipped inside cy, `cli/tools.toml`:
 | `alias` | a second name that runs the same tool |
 | `desc` | one line for `tools` |
 
-the rows of cy 0.1: hemera, mudra, neuron-runtime, nox, rune, trident, neural (alias `neu`), strata, glia, radio, tape, foculus, cybergraph (alias `cg`), bbg, inf, lens, zheng, eidos, tru, prysm, cyb. `install` runs `cargo build --release` in the tool's directory and links the binary into `$HOME/.cargo/bin`; `tools` reads the link: `installed` when it resolves, `stale` when it points at nothing, `absent` when there is none.
+the rows: hemera, mudra, neuron-runtime, nox, rune, trident, neural (alias `neu`), strata, glia, radio, tape, foculus, cybergraph (alias `cg`), bbg, inf, lens, zheng, eidos, tru, prysm, cyb. `install` runs `cargo build --release` in the tool's directory and links the binary into `$HOME/.cargo/bin`; `tools` reads the link: `installed` when it resolves, `stale` when it points at nothing, `absent` when there is none.
 
 ## CY-COM-1 · usage is checked before anything opens
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
 | CY-COM-1.1 | negative | an empty home | `cy frobnicate` | status 2; stderr `cy: unknown command frobnicate`; the home is still empty; no program from PATH ran |
-| CY-COM-1.2 | negative | an empty home | `cy link cat` | status 2; the home is still empty |
+| CY-COM-1.2 | negative | an empty home | `cy link` | status 2; the home is still empty |
 | CY-COM-1.3 | negative | an empty home | `cy send 00 CYB ten` | status 2 |
 | CY-COM-1.4 | positive | an empty home | `cy help`, `cy tools`, `cy state` | each exits 0; `state` prints `nodes axons signals` then `0 0 0`; no key file exists afterwards |
 

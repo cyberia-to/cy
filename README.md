@@ -14,25 +14,29 @@ the mind over the book. cy acts for a [[neuron]]: it reads the [[cybergraph]] th
 
 | function | commands | page |
 |---|---|---|
-| neurons: create, attach, watch, select, suspend, revoke | `cy neuron`, `cy id` | [soul](specs/soul.md) |
-| the book: link, read, export, absorb | `cy link`, `query`, `axons`, `state`, `log`, `snapshot`, `pull` | [voice](specs/voice.md), [memory](specs/memory.md), [log](specs/log.md) |
-| authority: every act admitted once, its outcome kept | `cy neuron actions`, `result` | [ward](specs/ward.md) |
-| value: balance, payment, private notes | `cy balance`, `send`, `notes` | [sigma](specs/sigma.md) |
-| secrets: key files and a sealed vault | `cy neuron create`, `private-status` | [vault](specs/vault.md) |
-| the mind: tasks of a local model, schedules | `cy task` | [soma](specs/soma.md), [plan](specs/plan.md) |
-| the command: one input and the door to the stack | `cy`, `cy tools`, `install`, `cy TOOL` | [com](specs/com.md) |
+| neurons: create, attach, watch, select, suspend, revoke; the declaration | `cy neuron`, `id`, `soul` | [soul](specs/soul.md) |
+| where it stands | `cy now`, `near` | [now](specs/now.md) |
+| the book: link, read, files, export, absorb | `cy link`, `query`, `axons`, `state`, `log`, `put`, `get`, `snapshot`, `pull` | [voice](specs/voice.md), [memory](specs/memory.md), [log](specs/log.md) |
+| names | `cy name` | [name](specs/name.md) |
+| authority: every act admitted once, the owner asked when the declaration does not cover it | `cy neuron actions`, `result`, `pending`, `approve`, `deny` | [ward](specs/ward.md) |
+| value: balances, payments, rewards, referral, the sum, private notes | `cy balance`, `send`, `earn`, `rewards`, `refer`, `sum`, `token`, `notes` | [sigma](specs/sigma.md) |
+| secrets: key files, a sealed vault, one-time codes | `cy vault` | [vault](specs/vault.md) |
+| the mind: tasks of a local model, schedules, reflexes | `cy task`, `reflex` | [soma](specs/soma.md), [plan](specs/plan.md), [agent](specs/agent.md) |
+| the world: networks, delivery, peers over radio, notices, messages | `cy net`, `deliver`, `mirror`, `wire`, `sense`, `tell` | [sense](specs/sense.md) |
+| sight into other networks | `cy see` | [state](specs/state.md) |
+| the machine: readings, proving, structure mining | `cy body`, `mine` | [body](specs/body.md) |
+| the command: one input and the door to the stack | `cy`, `help`, `tools`, `install`, `cy TOOL` | [com](specs/com.md) |
 
-each page of [`specs/`](specs/README.md) lists its commands, what they print and its cases; what is common to all commands is [com](specs/com.md). what is not in 0.1: [`roadmap/`](roadmap/).
+each page of [`specs/`](specs/README.md) lists its commands, what they print and its cases; what is common to all commands is [com](specs/com.md). which cases are built: [`audit/map.md`](audit/map.md).
 
 ## the folder
 
 | path | holds |
 |---|---|
 | `specs/` | the contract of 0.1: one page per organ, all on one level |
-| `roadmap/` | what is not in 0.1, one page per question |
 | `audit/` | the map of clauses to code and tests, and receipts |
 
-that is the whole folder today: the contract, the roadmap and the map. the code of 0.1 arrives beside them — `rs/`, cy in Rust, one crate with its organs as folders (com, voice, sense, sigma, memory, soul, ward, vault, soma); `cli/`, the `cy` command, depending on `../rs`; `tests/`, the vectors every implementation passes, an old graph log, a vault with its phrase and a snapshot among them; and `projects/`, the projects of cy. until the code moves here it sits in [[cyb]], mapped case by case in [`audit/map.md`](audit/map.md).
+that is the whole folder today: the contract and the map. the code of 0.1 arrives beside them — `rs/`, cy in Rust, one crate with its organs as folders (com, voice, sense, sigma, memory, soul, ward, vault, soma); `cli/`, the `cy` command, depending on `../rs`; `tests/`, the vectors every implementation passes, an old graph log, a vault with its phrase and a snapshot among them; and `projects/`, the projects of cy. until the code moves here it sits in [[cyb]], mapped case by case in [`audit/map.md`](audit/map.md).
 
 ## the boundary
 

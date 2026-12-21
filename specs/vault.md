@@ -16,8 +16,13 @@ vault keeps the secrets: the key file of each neuron and each neuron's sealed va
 | command | needs | prints |
 |---|---|---|
 | `neuron private-status` | a control attachment selected | JSON `{entries, revision, encrypted_head}` of its sealed vault |
+| `vault list` | a control attachment selected | `name kind updated`; never a value |
+| `vault put NAME KIND` | a control attachment selected | `name NAME revision N`; the value is read from standard input, never from an argument; KIND is `password`, `phrase`, `note` or `totp` |
+| `vault get NAME` | a control attachment selected | the value, to standard output only; the one command that prints a secret |
+| `vault code NAME` | a control attachment selected, an entry of kind `totp` | the six-digit code of this 30-second step and the seconds left |
+| `vault rm NAME` | a control attachment selected | `removed NAME revision N` |
 
-the key files are made by `neuron create` and read by `neuron attach` of [[cy/specs/soul|soul]]; `notes` of [[cy/specs/sigma|sigma]] reads and writes the sealed vault.
+the key files are made by `neuron create` and read by `neuron attach` of [[cy/specs/soul|soul]]; `notes` of [[cy/specs/sigma|sigma]] reads and writes the sealed vault. every `vault` verb is the act `vault/access`; the old revisions of the vault stay in the book, encrypted.
 
 ## files
 
@@ -39,7 +44,6 @@ the key files are made by `neuron create` and read by `neuron attach` of [[cy/sp
 | sealed vault | one per neuron, in the book; at most 4096 entries, 128-byte names and kinds, 64 KiB per value, 8 MiB in all |
 
 the vector `tests/vault/` holds a phrase, its neuron, its vault key (`ace064a3鈥) and an old `vault.enc` with its entries.
-
 
 ## CY-VAULT-1 路 a key file is created once and never replaced
 
@@ -78,5 +82,22 @@ the vector `tests/vault/` holds a phrase, its neuron, its vault key (`ace064a3鈥
 |---|---|---|---|---|
 | CY-VAULT-5.1 | positive | a home with `~/cyb/mnemonic` and the vector's `vault.enc` | cy runs | `neuron private-status` counts the vector's entries; `~/cyb/vault.enc/source` holds the old bytes |
 | CY-VAULT-5.2 | negative | a damaged `vault.enc` | cy runs | a warning; `vault.enc` is byte for byte the same; the vault stays empty |
+
+
+## CY-VAULT-6 路 entries
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-VAULT-6.1 | positive | alice selected | `echo s3cret \| cy vault put mail password`, `vault list`, `vault get mail` | list shows `mail password`; get prints `s3cret` |
+| CY-VAULT-6.2 | negative | `cy vault put mail password s3cret` | it runs | status 2; a value never comes from an argument |
+| CY-VAULT-6.3 | positive | `mail` at revision 1 | `vault put mail password` with a new value, then `vault rm mail` | revisions 2 and 3; the book still holds revisions 1 and 2, encrypted |
+| CY-VAULT-6.4 | negative | two processes put from the same revision | both write | one wins, the other exits 1 naming the conflict; no entry is lost |
+
+## CY-VAULT-7 路 one-time codes
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-VAULT-7.1 | positive | the RFC 6238 SHA-1 test secret as entry `t`, the clock at 59 | `vault code t` | `287082` |
+| CY-VAULT-7.2 | negative | an entry of kind `password` | `vault code` | status 1 |
 
 [[cy/specs/soul|soul]] points at the keys 路 [[cy/specs/sigma|sigma]] spends through them

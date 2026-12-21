@@ -19,7 +19,7 @@ the plan is what the agent will do without being asked: schedules of [[cy/specs/
 | `task enable SCHEDULE OCCURRENCE true\| a control attachment |false` | the occurrence as JSON |
 | `task due [TIME]` | a control attachment | the tasks admitted for occurrences due at TIME, as JSON |
 
-cy 0.1 has no daemon: occurrences are admitted when `cy task due [TIME]` runs — by hand, from cron or launchd — or while the [[cyb]] application is open. TIME is unix seconds, now by default.
+cy has no daemon: occurrences are admitted when `cy task due [TIME]` runs — by hand, from cron or launchd — or while the [[cyb]] application is open. TIME is unix seconds, now by default.
 
 its other half is [[cy/specs/log|log]]; the one view of both is [[cyb/parts/time|time]] in [[cyb]].
 

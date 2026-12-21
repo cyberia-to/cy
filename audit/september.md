@@ -20,6 +20,8 @@ the code that becomes cy 0.1 sits in cyb, branch `salvage/20260916-neuron-cell-p
 | prompt | `cyb› ` | `cy› ` |
 | `snapshot FILE` | a library function only | a command, the other half of `pull` |
 
-## what leaves the command line
+## what the specs add and drop
 
-the September code also answers `neuron watch-foreign`, `neuron devices`, `fund`, `finalize`, `earn`, `events`, `sense`, `bind`, `identity create`, `task submit|model|context|prepared` and the aliases `whoami`, `edges`, `deps`, `?`, `q`, `exit`. they leave the command line: `fund` and `finalize` seed and advance a local test ledger, `earn`, `events` and `sense` show reward mechanics that belong to the network, `bind` is a one-time migration, `identity create` is a second way to make a key, the two `neuron` verbs serve the application's screens, and the task verbs expose the engine's manifests. tests seed the book directly. the wire between two robots, `net` and `wire`, waits for its own page: [[cy/roadmap/wire|wire]].
+most of the specs are not in the September code yet: now, name, body, state, networks and radio, notices and messages, rewards with referral, the sum, vault entries and one-time codes, the declaration, asking the owner, the graph tools of soma, files, reflexes. the map marks each such case with `—` in its test column.
+
+dropped: `fund` and `finalize` (they seed and advance a local test ledger; tests seed the book directly), `identity create` (a second way to make a key; `neuron create` is the one), and the aliases `whoami`, `edges`, `deps`, `?`, `q`, `exit` (one name per command). `events` and `sense` of the September code become `sense` of the sense organ, the notices of every attached neuron.

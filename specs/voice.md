@@ -16,12 +16,15 @@ voice is the agent saying something: it turns links into one [[signal]] of the s
 - link — (from, to, token, amount, valence); `cy link A B` makes one link H(A) → H(B), token the network's, amount 1, valence 0.
 - tip — the next step of a neuron's chain and the hash of its last signal; a new signal names both.
 - author — every link of a signal is the attachment's neuron; the signal's network is the attachment's network.
+- claim — a [[mudra]] migration claim: a statement signed by a legacy key naming a neuron. it is checked against the legacy chain's prefix and recorded with its original bytes as provenance; it never makes a signal signed by the claim's subject.
 
 ## commands
 
 | command | needs | prints |
 |---|---|---|
-| `link WORD WORD` | a control attachment selected | `signal HASH`, HASH 64 hex |
+| `link WORD WORD [AMOUNT]` | a control attachment selected | `signal HASH`, HASH 64 hex; AMOUNT is the weight, 1 by default |
+| `link WORD` | a control attachment, a now | one link from now, see [[cy/specs/now\|now]] |
+| `bind CLAIM` | a control attachment selected | `signal HASH`: a verified migration claim recorded as evidence |
 
 ## CY-VOICE-1 · a signal follows the last one
 
@@ -43,5 +46,19 @@ voice is the agent saying something: it turns links into one [[signal]] of the s
 | case | kind | given | when | then |
 |---|---|---|---|---|
 | CY-VOICE-3.1 | positive | the process killed after `link a b` wrote its signal and before it printed | cy runs again; `neuron result R` | `completed` with that signal; `cy state` shows one signal, not two |
+
+
+## CY-VOICE-4 · a claim is evidence, not authorship
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-VOICE-4.1 | positive | a valid claim of legacy key C naming neuron X, alice selected | `bind CLAIM` | a signal of alice holding the claim bytes; no signal of C or X is created |
+| CY-VOICE-4.2 | negative | a claim whose signature does not verify | `bind CLAIM` | status 1; the book is unchanged |
+
+## CY-VOICE-5 · weight
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-VOICE-5.1 | positive | alice, an empty book | `link cat dog 7`, `link cat dog` | `axons` holds `H(cat) H(dog) 8` |
 
 [[cy/specs/memory|memory]] keeps the signals · [[cy/specs/sense|sense]] carries them

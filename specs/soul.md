@@ -29,9 +29,12 @@ the soul is the robot's record of who it acts as: a name, the attachments, and t
 | `neuron create NAME [NETWORK]` | — | `attachment ID`; a new key file, see [[cy/specs/vault\|vault]] |
 | `neuron attach FILE [NETWORK]` | a key file | `attachment ID` |
 | `neuron watch NEURON NETWORK` | — | `attachment ID` |
+| `neuron watch-foreign DOMAIN ADDRESS NETWORK` | — | `attachment ID`: an account of another identity domain, watched |
+| `neuron devices ATTACHMENT LABEL,…` | — | `ATTACHMENT devices LABEL,…` |
 | `neuron use ATTACHMENT` | — | `selected ID` |
 | `neuron suspend\|resume\|revoke\|detach ATTACHMENT` | — | `ATTACHMENT STATE` |
 | `neuron name NAME` | — | `name NAME` |
+| `soul` | — | the declaration in force, as TOML; `default` when there is no file |
 
 a new attachment carries the device label `CYB_DEVICE`, `local-device` when unset.
 
@@ -40,6 +43,7 @@ a new attachment carries the device label `CYB_DEVICE`, `local-device` when unse
 | path | is | cy writes it |
 |---|---|---|
 | `~/cyb/name` | the name of a robot older than the record; imported once | never |
+| `~/cyb/soul.toml` | the declaration: the model, the dialects, what may be done unasked, what is always refused | never; the owner writes it |
 
 ## formats
 
@@ -53,6 +57,25 @@ one record per home, `cyb/robot-registry/1`, canonical JSON, at most 8 MiB:
 | attachment `id` | H(domain, subject, network) | 32 bytes |
 | attachment `key_ref` | the key file path; none when watching | 2048 bytes |
 | attachment `devices` | labels | 256 of 128 bytes |
+| `now` | the particle the robot stands on, or none; see [[cy/specs/now\|now]] | 32 bytes |
+| `tokens` | the registry of [[cy/specs/sigma\|sigma]] | 256 tokens |
+
+the declaration, `~/cyb/soul.toml`:
+
+```toml
+model = "~/models/qwen3-8b.gguf"     # what soma loads; SOMA_MODEL overrides
+dialects = ["neural/core"]           # what the agent may say in the graph
+
+[unasked]                            # acts a task, a schedule or a reflex may do without asking
+signal = true
+pay = { token = "CYB", max = 100, per = "day" }
+tools = ["workspace.read", "text.hash"]
+
+[refuse]                             # never, even when asked
+pay_to = []                          # neurons never paid
+```
+
+with no file the declaration is `default`: every act typed by the owner is allowed, and nothing is allowed unasked. [[cy/specs/ward|ward]] reads the declaration on every act; a change takes effect on the next act.
 
 ## CY-SOUL-1 · the robot has no key
 
@@ -99,5 +122,21 @@ one record per home, `cyb/robot-registry/1`, canonical JSON, at most 8 MiB:
 | CY-SOUL-6.1 | positive | a home with `~/cyb/mnemonic` and `~/cyb/name` holding `mars` | `cy neuron list` twice | one attachment whose subject is the neuron of the phrase, selected; name `mars`; the second run prints the same |
 | CY-SOUL-6.2 | positive | an older home, and bob selected since | cy runs | bob stays selected |
 | CY-SOUL-6.3 | negative | `~/cyb/mnemonic` holding no valid phrase | cy runs | a warning on stderr; no attachment from it; the file is byte for byte the same |
+
+## CY-SOUL-7 · the declaration
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-SOUL-7.1 | positive | no `~/cyb/soul.toml` | `soul` | `default` |
+| CY-SOUL-7.2 | positive | `model = "/m/a.gguf"` in the file, `SOMA_MODEL` unset | `task ask hi` | the task's model is `/m/a.gguf` |
+| CY-SOUL-7.3 | negative | a file that does not parse | `soul`, `link a b` | both exit 1 naming the line; nothing is done under a half-read declaration |
+
+## CY-SOUL-8 · foreign accounts and devices
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-SOUL-8.1 | positive | — | `neuron watch-foreign cosmos pussy1abc… N` | an attachment with access `watch`; `balance` exits 0 |
+| CY-SOUL-8.2 | negative | a foreign attachment selected | `link a b` | status 1 |
+| CY-SOUL-8.3 | positive | alice attached on device `laptop` | `neuron devices A laptop,phone` | `neuron list --json` lists both labels; acts from either device are allowed |
 
 [[cy/specs/ward|ward]] decides what an attachment may do · [[cy/specs/vault|vault]] keeps its key

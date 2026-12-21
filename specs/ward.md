@@ -13,17 +13,19 @@ ward decides whether one act may happen, and makes it happen at most once. every
 
 ## terms
 
-- act — one effect for one attachment. cy 0.1 has four kinds:
+- act — one effect for one attachment, of one of these kinds:
 
 | kind | made by | effect |
 |---|---|---|
-| `native/signal` | `link` | a signal of the neuron in the book |
+| `native/signal` | `link`, `tell`, `name`, `earn`, `refer`, `bind`, the seer | a signal of the neuron in the book |
 | `native/pay` | `send`, `notes spend` | a payment of the neuron |
-| `vault/access` | `notes`, `neuron private-status` | the sealed vault opened for one operation |
+| `vault/access` | `notes`, `vault`, `neuron private-status` | the sealed vault opened for one operation |
 | `host/tool` | a tool call of a task | one tool of [[cy/specs/soma\|soma]] run |
+| `shell/eval` | a line of the host shell (nushell in [[cyb]]) | the line run by the interpreter |
 
 - request — the 32-byte id of an act, chosen once when the act is asked.
-- state of an act — `admitted` (recorded, not tried), `unknown` (tried, outcome not recorded), `completed` (outcome recorded, success or refusal).
+- asked — an act typed by the owner; unasked — an act made by a task, a schedule, a reflex or the seer.
+- state of an act — `pending` (unasked and not covered by the declaration: waits for the owner), `admitted` (recorded, not tried), `unknown` (tried, outcome not recorded), `completed` (outcome recorded, success or refusal).
 - the act is signed over H(`cyb/robot-action/1`, act) by the key of its attachment.
 
 an act is admitted with its attachment, the attachment's revision and its exact arguments; when it runs, the attachment must still be `attached` at that revision, with access `control`.
@@ -33,7 +35,9 @@ an act is admitted with its attachment, the attachment's revision and its exact 
 | command | needs | prints |
 |---|---|---|
 | `neuron actions [AFTER]` | — | JSON `{after, next, actions}`: one page of admitted acts after AFTER |
-| `neuron result REQUEST` | — | JSON `{request, action, state, outcome}`, state `admitted`, `unknown` or `completed` |
+| `neuron result REQUEST` | — | JSON `{request, action, state, outcome}`, state `pending`, `admitted`, `unknown` or `completed` |
+| `neuron pending` | — | `request kind attachment asked_by summary`: the acts waiting for the owner |
+| `neuron approve REQUEST` · `neuron deny REQUEST` | the owner at the command line | `REQUEST admitted` or `REQUEST denied` |
 
 ## CY-WARD-1 · one request, one act
 
@@ -71,4 +75,23 @@ an act is admitted with its attachment, the attachment's revision and its exact 
 |---|---|---|---|---|
 | CY-WARD-5.1 | negative | a key file readable by a task's tool | the tool tries to publish | nothing is published; the only way to an act is an admitted request |
 
-[[cy/specs/soul|soul]] holds the attachments · [[cy/specs/vault|vault]] holds the keys
+
+## CY-WARD-6 · an unasked act stays within the declaration or waits
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-WARD-6.1 | positive | `pay = { token = "CYB", max = 100, per = "day" }`, a task that pays 60 then 30 | the task runs | both payments are made |
+| CY-WARD-6.2 | negative | the same, a third payment of 20 that day | the task asks it | state `pending`; nothing is paid; `neuron pending` lists it |
+| CY-WARD-6.3 | positive | that pending act | `neuron approve R` | it is admitted and paid once |
+| CY-WARD-6.4 | negative | that pending act | `neuron deny R` | `neuron result R` is `completed` with a refusal; the task sees the refusal |
+| CY-WARD-6.5 | negative | `pay_to = [B]` in `[refuse]` | the owner types `send B CYB 1` | status 1; refused even when asked |
+
+## CY-WARD-7 · a shell line is admitted before it runs
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-WARD-7.1 | positive | a line admitted as `shell/eval` | it runs | its result is recorded with the line: whole frames up to 256 KiB, the total size, what was left out |
+| CY-WARD-7.2 | negative | one line admitted, a different line launched under its request | the launch | refused |
+| CY-WARD-7.3 | negative | a line whose result was lost in a crash | cy runs again | `unknown`; the line is not run again |
+
+[[cy/specs/soul|soul]] holds the attachments and the declaration · [[cy/specs/vault|vault]] holds the keys

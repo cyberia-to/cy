@@ -16,6 +16,7 @@ memory is the book: one durable [[cybergraph]] per home, holding the signals of 
 - signal — the cyberlinks one neuron commits in one step, with its neuron, its step (0, 1, 2… per neuron) and its hash; see [[cybergraph/specs/signal|signal]].
 - axon — all links from one particle to another, with their summed weight.
 - energy — the total weight of links that touch a particle.
+- blob — the bytes of a file, kept in the book under its particle and served to peers over [[radio]] with a BAO proof; a particle whose bytes the book does not hold is still a particle, with its links.
 - snapshot — every signal of the book, encoded as concatenated signal frames of [[foculus]]; what `snapshot FILE` writes and `pull FILE` reads.
 
 ## commands
@@ -28,6 +29,8 @@ memory is the book: one durable [[cybergraph]] per home, holding the signals of 
 | `state` | — | `nodes axons signals` |
 | `snapshot FILE` | — | `signals N`; FILE is created and must not exist |
 | `pull FILE` | — | `observed N`, N the signals that were new; FILE at most 64 MiB |
+| `put FILE` | — | `particle HASH`: the hemera hash of the bytes; the bytes are kept in the book as a blob |
+| `get PARTICLE [FILE]` | the blob in this book | the bytes, to FILE or to standard output; status 1 when the book holds only the particle |
 
 ## files
 
@@ -68,5 +71,14 @@ memory is the book: one durable [[cybergraph]] per home, holding the signals of 
 | CY-MEM-4.2 | negative | a snapshot whose 5th signal differs from the book's signal at the same neuron and step | `cy pull` | status 1; the error says 4 were applied; those 4 stay, the 5th is refused |
 | CY-MEM-4.3 | negative | a snapshot cut in the middle of a frame | `cy pull` | status 1; nothing is applied |
 | CY-MEM-4.4 | negative | a file of 64 MiB + 1 | `cy pull` | status 1; the book is unchanged |
+
+
+## CY-MEM-5 · files are particles
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-MEM-5.1 | positive | a file `a.png` | `put a.png`, then `get H out.png` | `particle H`, H the hemera hash of the file; `out.png` equals `a.png` byte for byte |
+| CY-MEM-5.2 | positive | the same file twice | `put` twice | the same particle; the book holds the bytes once |
+| CY-MEM-5.3 | negative | a particle known only from a pulled link | `get H` | status 1; stderr says the bytes are not here |
 
 [[cy/specs/voice|voice]] writes signals · [[cy/specs/log|log]] reads them in order

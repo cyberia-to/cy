@@ -9,44 +9,43 @@ date: 2026-12-21
 ---
 # anatomy — the organs of the agent
 
-cy is the agent of the line: a command goes in, text comes out, over ssh as in a window. it has no layout. its organs are named by what they do; where an organ appears on a screen is the business of the interface that draws it. the 3×3 grid of [[cyb/parts/chroma|chroma]] is [[cyb]]'s, and so are avatar, brain, vision and the time view: every organ that needs a screen, a camera or a speaker. every page of this repository, and every folder of its code, is named by this table.
+cy is the agent of the line: a command goes in, text comes out, over ssh as in a window. it has no layout; where an organ appears on a screen is the business of the interface that draws it. the 3×3 grid of [[cyb/parts/chroma|chroma]] is [[cyb]]'s, and so are avatar, brain, vision and the time view. every page of `specs/` and every module of the library is named by this table; which of its cases are built is [`audit/map.md`](../audit/map.md).
 
 ## what a command reaches
 
-| organ | is | first release |
+| organ | is | commands |
 |---|---|---|
-| [[cy/specs/com\|com]] | the one input and the door to the other tools | in 0.1 |
-| [[cy/specs/voice\|voice]] | turns links into a signed signal of the neuron | in 0.1 |
-| [[cy/specs/sense\|sense]] | delivery of acts to a node, mirrored histories | in 0.1 as library; the commands are [[cy/roadmap/wire\|wire]] |
-| [[cy/specs/sigma\|sigma]] | balance, payment, private notes | in 0.1; rewards are [[cy/roadmap/sigma\|roadmap]] |
-| [[cy/specs/memory\|memory]] | the book: one durable graph of every neuron | in 0.1 |
-| [[cy/specs/log\|log]] | the past: every act, read from memory | in 0.1 |
-| [[cy/specs/plan\|plan]] | the future: standing orders and schedules | in 0.1, as soma schedules |
-| [[cy/roadmap/now\|now]] | the file the agent stands on: the default subject, the model's window | [[cy/roadmap/now\|roadmap]] |
-| [[cy/roadmap/name\|name]] | who: the name, resolved through the graph | roadmap; in 0.1 the name of the soul record |
+| [[cy/specs/com\|com]] | the one input and the door to the other tools | `help`, `tools`, `install`, `cy TOOL` |
+| [[cy/specs/now\|now]] | the particle the agent stands on | `now`, `near` |
+| [[cy/specs/voice\|voice]] | turns links into a signed signal of the neuron | `link`, `bind` |
+| [[cy/specs/name\|name]] | an owned name resolving to a neuron | `name` |
+| [[cy/specs/sense\|sense]] | networks, delivery, mirrored histories, peers over radio, notices and messages | `net`, `deliver`, `mirror`, `wire`, `sense`, `tell` |
+| [[cy/specs/sigma\|sigma]] | balances, payments, rewards, referral, the sum, private notes | `balance`, `send`, `earn`, `rewards`, `refer`, `sum`, `token`, `notes` |
+| [[cy/specs/memory\|memory]] | the book: one durable graph of every neuron, and its files | `query`, `axons`, `state`, `snapshot`, `pull`, `put`, `get` |
+| [[cy/specs/log\|log]] | the past: the book in order | `log` |
+| [[cy/specs/plan\|plan]] | the future: schedules | `task schedule`, `schedules`, `enable`, `due` |
 
 ## behind — what thinks
 
-| organ | is | first release |
+| organ | is | commands |
 |---|---|---|
-| [[cy/specs/soma\|soma]] | the mind: durable tasks of a local model with tools | in 0.1 |
+| [[cy/specs/soma\|soma]] | the mind: durable tasks of a local model with tools | `task` |
+| [[cy/specs/soul\|soul]] | the robot's record and its declaration | `neuron`, `id`, `soul` |
+| [[cy/specs/ward\|ward]] | the authority and the outcome of every act | `neuron actions`, `result`, `pending`, `approve`, `deny` |
 | glia | the model runtime soma calls | its own repository, [[glia]] |
-| seer | the proposer of the next link worth making | its own repository; runs in the cyb application |
-| [[cy/specs/soul\|soul]] | the robot's record: name, attachments, selection | in 0.1 |
-| [[cy/specs/ward\|ward]] | the authority of every act | in 0.1 |
 
 ## behind — what it knows
 
-| organ | is | first release |
+| organ | is | commands |
 |---|---|---|
-| [[cy/roadmap/state\|state]] | verified sight of other networks: every answer a value and a tier | roadmap |
+| [[cy/specs/state\|state]] | sight into other networks, every answer with its tier | `see` |
 
 ## behind — what it holds
 
-| organ | is | first release |
+| organ | is | commands |
 |---|---|---|
-| [[cy/specs/vault\|vault]] | key files and the sealed vault of each neuron | in 0.1 |
-| [[cy/roadmap/body\|body]] | the physical computer the agent runs on: silicon, sensors, energy, mining | roadmap; its telemetry and miners run in the cyb application |
+| [[cy/specs/vault\|vault]] | key files and the sealed vault of each neuron | `vault`, `neuron private-status` |
+| [[cy/specs/body\|body]] | the physical computer: readings, the prover, the seer | `body`, `mine` |
 
 ## banned words
 

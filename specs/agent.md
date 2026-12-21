@@ -19,7 +19,27 @@ cy is the agent of a robot: it holds the robot's neurons and their keys, keeps o
 
 ## the library
 
-one crate, `cy`, with one module per organ of the [[cy/specs/anatomy|anatomy]]: `com`, `voice`, `sense`, `sigma`, `memory`, `soul`, `ward`, `vault`, `soma`. the command is a thin binary over `com`. cyb calls the library and nothing below it for anything an organ does. the API of a version is the rustdoc of its tag; a change to a public item follows semver. a feature `mind` carries soma and the model runtime and is on by default; with it off, the crate builds without [[glia]].
+one crate, `cy`, with one module per organ of the [[cy/specs/anatomy|anatomy]]: `com`, `now`, `voice`, `name`, `sense`, `sigma`, `memory`, `soul`, `ward`, `state`, `vault`, `body`, `soma`; the reflexes are rune programs it carries. the command is a thin binary over `com`. cyb calls the library and nothing below it for anything an organ does. the API of a version is the rustdoc of its tag; a change to a public item follows semver. a feature `mind` carries soma and the model runtime and is on by default; with it off, the crate builds without [[glia]].
+
+## reflexes
+
+a reflex is a [[rune]] program the agent runs when an event happens, as an unasked act within the declaration of [[cy/specs/soul|soul]]. an agent that must be programmed before its first useful day is not an agent, so cy ships four, and the owner may replace or switch off any of them.
+
+| reflex | on | does |
+|---|---|---|
+| `file` | a file is put into the book | asks soma for the words it means and links the file to them |
+| `question` | a message that is a question reaches a neuron | asks soma with the neuron's now and links the answer back to the asker |
+| `epoch` | an epoch closes | settles the rewards of the body's tickets and links |
+| `follow` | a follow arrives | answers with the address record: ANTENNA and SOCKET of this robot |
+
+| command | needs | prints |
+|---|---|---|
+| `reflex` · `reflex list` | — | `name state event source`, state `on` or `off`, source `builtin` or a path |
+| `reflex on NAME` · `reflex off NAME` | — | `NAME STATE` |
+
+| path | is | cy writes it |
+|---|---|---|
+| `~/cyb/reflexes/NAME.rune` | a reflex of the owner; it replaces the builtin of the same name | never |
 
 ## CY-AGENT-1 · cy needs no display
 
@@ -49,4 +69,12 @@ one crate, `cy`, with one module per organ of the [[cy/specs/anatomy|anatomy]]: 
 | CY-AGENT-4.2 | positive | one home | a question asked in cyb's chat | `cy task list` holds its task with its status |
 | CY-AGENT-4.3 | positive | one home, cyb open | `cy link a b` | exits 0 or 1 with an error; the book stays whole |
 
-the reflexes, the declaration of the soul and the seer are not in cy 0.1: [[cy/roadmap/agent|agent roadmap]].
+
+## CY-AGENT-5 · reflexes act unasked within the declaration
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-AGENT-5.1 | positive | `reflex on file`, `signal = true` unasked, a model | `put note.txt` holding "cats purr" | a signal of the selected neuron links the file's particle to `cat` or `purr` |
+| CY-AGENT-5.2 | negative | the default declaration | the same | the link act is `pending`; nothing is linked until `neuron approve` |
+| CY-AGENT-5.3 | positive | `~/cyb/reflexes/file.rune` | `reflex` | the row `file` has that path as its source |
+| CY-AGENT-5.4 | positive | `reflex off follow` | a follow arrives | no answer is sent |
