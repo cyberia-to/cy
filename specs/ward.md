@@ -31,8 +31,8 @@ an in-process native adapter has the operating system rights of its process; unt
 
 | act | performs | owner of the adapter |
 |---|---|---|
-| `native/signal` | publish a signal of the neuron | [[cy/specs/chroma/voice\|voice]] |
-| `native/pay` | pay from the neuron | [[cy/specs/chroma/sigma\|sigma]] |
+| `native/signal` | publish a signal of the neuron | [[cy/specs/voice\|voice]] |
+| `native/pay` | pay from the neuron | [[cy/specs/sigma\|sigma]] |
 | `vault/access` | open the neuron's sealed vault or notes | [[cy/specs/vault\|vault]] |
 | `shell/eval` | run one line in the robot's shell | the host (in cyb, nushell and rune) |
 | host tool | a tool a task of soma calls | [[cy/specs/soma\|soma]] |

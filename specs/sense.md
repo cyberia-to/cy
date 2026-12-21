@@ -1,7 +1,7 @@
 ---
 title: sense
 tags: cy, spec, core
-alias: cy sense, the messenger, delivery, relay, chain sync, cy/chroma/sense
+alias: cy sense, the messenger, delivery, relay, chain sync, cy/chroma/sense, cy/specs/chroma/sense
 crystal-type: spec
 crystal-domain: cyber
 status: draft

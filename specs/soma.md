@@ -101,7 +101,7 @@ before asking the model, soma recalls past exchanges by concept overlap with the
 
 ## CY-SOMA-9 · the answer enters the graph as an act of its own
 
-linking question, answer and concepts into the book is a separate act of [[cy/specs/chroma/voice|voice]], admitted by ward under the captured attachment; it is not the receipt of the task's completion. a denied or interrupted projection leaves the task complete.
+linking question, answer and concepts into the book is a separate act of [[cy/specs/voice|voice]], admitted by ward under the captured attachment; it is not the receipt of the task's completion. a denied or interrupted projection leaves the task complete.
 
 | case | kind | given | when | then |
 |---|---|---|---|---|

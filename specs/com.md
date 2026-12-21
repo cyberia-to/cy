@@ -1,7 +1,7 @@
 ---
 title: com
 tags: cy, spec, core
-alias: commander, cyb com, cy com, the command, cy/chroma/com
+alias: commander, cyb com, cy com, the command, cy/chroma/com, cy/specs/chroma/com
 crystal-type: spec
 crystal-domain: cyber
 status: draft
@@ -18,11 +18,11 @@ com is the one input of the agent: a line with completion, the same line in the 
 | `id` · `whoami` | the selected neuron, its key and address | [[cy/specs/soul\|soul]] |
 | `neuron list` · `create NAME [NET]` · `attach FILE [NET]` · `watch SUBJECT NET` · `watch-foreign DOMAIN ADDRESS NET` · `use ID` · `suspend` · `resume` · `revoke` · `detach ID` · `devices ID LIST` · `name NAME` · `actions [AFTER]` · `result REQUEST` · `private-status` | the robot's attachments and its acts | soul, [[cy/specs/ward\|ward]] |
 | `identity create [FILE]` | make a key, never overwrite | [[cy/specs/vault\|vault]] |
-| `link A B` | author a cyberlink | [[cy/specs/chroma/voice\|voice]] |
+| `link A B` | author a cyberlink | [[cy/specs/voice\|voice]] |
 | `bind CLAIM` | record a verified legacy migration claim | voice |
-| `query [INF]` · `axons` · `log` · `state` · `pull PATH` | read the book; absorb a peer's view | [[cy/specs/chroma/memory\|memory]] |
-| `fund` · `balance` · `send` · `earn` · `events` · `finalize` · `notes …` | value | [[cy/specs/chroma/sigma\|sigma]] |
-| `sense` · `net …` · `wire up PEER ADDR` | notices, networks, peers | [[cy/specs/chroma/sense\|sense]] |
+| `query [INF]` · `axons` · `log` · `state` · `pull PATH` | read the book; absorb a peer's view | [[cy/specs/memory\|memory]] |
+| `fund` · `balance` · `send` · `earn` · `events` · `finalize` · `notes …` | value | [[cy/specs/sigma\|sigma]] |
+| `sense` · `net …` · `wire up PEER ADDR` | notices, networks, peers | [[cy/specs/sense\|sense]] |
 | `task …` · `? TEXT` | the mind | [[cy/specs/soma\|soma]] |
 | `tools` · `install NAME…\|--all` | the toolset | com |
 | `help` · `quit` | | com |
@@ -85,7 +85,7 @@ a line that carries a secret for [[cy/specs/vault|vault]] is taken before it is 
 
 ## CY-COM-7 · every command is cast
 
-a submitted command is cast into the graph from the particle of com to the particle of its text, under the captured author, as a signal of [[cy/specs/chroma/voice|voice]]; the history of commands is the graph and nothing else. a command that carries a secret, or has no author, is not cast.
+a submitted command is cast into the graph from the particle of com to the particle of its text, under the captured author, as a signal of [[cy/specs/voice|voice]]; the history of commands is the graph and nothing else. a command that carries a secret, or has no author, is not cast.
 
 | case | kind | given | when | then |
 |---|---|---|---|---|

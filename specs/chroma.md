@@ -1,7 +1,7 @@
 ---
 title: chroma
 tags: cy, spec, core, architecture
-alias: chroma, the nine, cy chroma, agent interface, cy/chroma/README
+alias: chroma, the nine, cy chroma, agent interface, cy/chroma/README, cy/specs/chroma/README
 crystal-type: spec
 crystal-domain: cyber
 status: draft
@@ -34,14 +34,14 @@ vertical: identity at the top, action at the bottom. horizontal: place and perce
 
 | slot | position | is | first release |
 |---|---|---|---|
-| [[cy/specs/chroma/now\|now]] | top-left | where: the file the agent stands on, the hinge of the rest | page |
-| [[cy/specs/chroma/voice\|voice]] | top-centre | says: forms the neuron's signal | contract and code |
-| [[cy/specs/chroma/name\|name]] | top-right | who: the name resolved through the graph | page |
-| [[cy/specs/chroma/sense\|sense]] | mid-left | messages: networks, delivery, received history, peers | contract and code |
-| [[cy/specs/chroma/sigma\|sigma]] | mid-right | the sum: balance, payment, settlement, private notes | contract and code |
-| [[cy/specs/chroma/memory\|memory]] | bottom-left | the book: one durable graph of every neuron | contract and code |
-| [[cy/specs/chroma/com\|com]] | bottom-centre | command: the one input | contract and code |
-| [[cy/specs/chroma/time\|time]] | bottom-right | log ← now → plan | page; log and plan are reads of memory and soma |
+| [[cy/specs/now\|now]] | top-left | where: the file the agent stands on, the hinge of the rest | page |
+| [[cy/specs/voice\|voice]] | top-centre | says: forms the neuron's signal | contract and code |
+| [[cy/specs/name\|name]] | top-right | who: the name resolved through the graph | page |
+| [[cy/specs/sense\|sense]] | mid-left | messages: networks, delivery, received history, peers | contract and code |
+| [[cy/specs/sigma\|sigma]] | mid-right | the sum: balance, payment, settlement, private notes | contract and code |
+| [[cy/specs/memory\|memory]] | bottom-left | the book: one durable graph of every neuron | contract and code |
+| [[cy/specs/com\|com]] | bottom-centre | command: the one input | contract and code |
+| [[cy/specs/time\|time]] | bottom-right | log ← now → plan | page; log and plan are reads of memory and soma |
 
 ## the unseen behind the slots
 

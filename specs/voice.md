@@ -1,7 +1,7 @@
 ---
 title: voice
 tags: cy, spec, core
-alias: cy voice, signal former, cy/chroma/voice
+alias: cy voice, signal former, cy/chroma/voice, cy/specs/chroma/voice
 crystal-type: spec
 crystal-domain: cyber
 status: draft
@@ -9,7 +9,7 @@ date: 2026-12-21
 ---
 # voice
 
-voice is the agent speaking: it forms a [[signal]] of the neuron — its links, at the tip of its chain — and publishes it into the book through [[cy/specs/ward|ward]]; [[cy/specs/chroma/sense|sense]] carries it out. sound is the mouth of [[cyb]], not voice.
+voice is the agent speaking: it forms a [[signal]] of the neuron — its links, at the tip of its chain — and publishes it into the book through [[cy/specs/ward|ward]]; [[cy/specs/sense|sense]] carries it out. sound is the mouth of [[cyb]], not voice.
 
 ## CY-VOICE-1 · a signal is formed at the tip
 

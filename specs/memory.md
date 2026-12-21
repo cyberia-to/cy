@@ -1,7 +1,7 @@
 ---
 title: memory
 tags: cy, spec, core
-alias: cy memory, the book, graph session, cy/chroma/memory
+alias: cy memory, the book, graph session, cy/chroma/memory, cy/specs/chroma/memory
 crystal-type: spec
 crystal-domain: cyber
 status: draft
@@ -9,7 +9,7 @@ date: 2026-12-21
 ---
 # memory
 
-memory is the robot's book: one durable [[cybergraph]] holding the chains of every neuron the robot knows, and the file manager over it — files with links, as a table, tiles or a tree, over a terminal or a screen. a tap stands [[cy/specs/chroma/now|now]] on a file. [[cyb]] draws memory as the brain.
+memory is the robot's book: one durable [[cybergraph]] holding the chains of every neuron the robot knows, and the file manager over it — files with links, as a table, tiles or a tree, over a terminal or a screen. a tap stands [[cy/specs/now|now]] on a file. [[cyb]] draws memory as the brain.
 
 ## the session
 

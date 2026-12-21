@@ -1,7 +1,7 @@
 ---
 title: sigma
 tags: cy, spec, core
-alias: cy sigma, the sum, sigma spec, token registry, three measurements, cy/chroma/sigma, sigma/specs/sigma
+alias: cy sigma, the sum, sigma spec, token registry, three measurements, cy/chroma/sigma, sigma/specs/sigma, cy/specs/chroma/sigma
 crystal-type: spec
 crystal-domain: cyber
 status: draft
@@ -41,7 +41,7 @@ a payment from the local book may pay several payees in one signal, carries a pr
 
 ## CY-SIGMA-3 · a payment is an act of the selected neuron
 
-`fund`, `send`, `earn` and `finalize` are admitted and dispatched through ward under the attachment captured with the command, on that attachment's network. a watch-only attachment cannot pay. a payment to another network is delivered by [[cy/specs/chroma/sense|sense]] as a signed action.
+`fund`, `send`, `earn` and `finalize` are admitted and dispatched through ward under the attachment captured with the command, on that attachment's network. a watch-only attachment cannot pay. a payment to another network is delivered by [[cy/specs/sense|sense]] as a signed action.
 
 | case | kind | given | when | then |
 |---|---|---|---|---|

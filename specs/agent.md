@@ -18,13 +18,13 @@ the agent does eight things. each belongs to one component of the [[cy/specs/ana
 | function | what it does | component |
 |---|---|---|
 | neurons | the robot holds several neurons: create, attach, observe, select, suspend, revoke | [[cy/specs/soul\|soul]] |
-| the book | one durable graph for every neuron: link, query, history, snapshot | [[cy/specs/chroma/memory\|memory]] |
+| the book | one durable graph for every neuron: link, query, history, snapshot | [[cy/specs/memory\|memory]] |
 | authority | every act is admitted, performed once under a current grant, and answered | [[cy/specs/ward\|ward]] |
-| value | balance, payment, settlement, referral, private notes | [[cy/specs/chroma/sigma\|sigma]] |
+| value | balance, payment, settlement, referral, private notes | [[cy/specs/sigma\|sigma]] |
 | secrets | key custody and a sealed vault kept in the graph | [[cy/specs/vault\|vault]] |
 | the mind | durable tasks of a model with tools, schedules, recovery | [[cy/specs/soma\|soma]] |
-| the wire | networks, signed delivery with receipts, mirrored history, peers | [[cy/specs/chroma/sense\|sense]], [[cy/specs/chroma/voice\|voice]] |
-| the command | one input line and the door to the rest of the stack | [[cy/specs/chroma/com\|com]] |
+| the wire | networks, signed delivery with receipts, mirrored history, peers | [[cy/specs/sense\|sense]], [[cy/specs/voice\|voice]] |
+| the command | one input line and the door to the rest of the stack | [[cy/specs/com\|com]] |
 
 a clause on these pages is the contract of cy; changing one is the wide lane and passes the owner's hand. what a clause promises is closed by its cases; which test closes which case is the map in `audit/map.md`.
 
@@ -42,7 +42,7 @@ the library and the command build and run with no window system, renderer or GUI
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-AGENT-1.1 | positive | a machine reached over ssh, no display | every command of [[cy/specs/chroma/com\|com]] is run | each completes or fails on its own terms, none on a missing display |
+| CY-AGENT-1.1 | positive | a machine reached over ssh, no display | every command of [[cy/specs/com\|com]] is run | each completes or fails on its own terms, none on a missing display |
 | CY-AGENT-1.2 | negative | the normal dependency closure of the cy command | it is listed | it holds none of bevy, winit, wry, mir, prysm |
 
 ## CY-AGENT-2 · cy depends on nothing above it
@@ -56,7 +56,7 @@ cy depends on the book (cybergraph, bbg, foculus), the keys (mudra), the executi
 
 ## CY-AGENT-3 · the wire is optional, the book is not
 
-no component of cy requires a network to start. with every network unreachable the agent opens its book, authors, queries and asks its mind; delivery waits and is retried by [[cy/specs/chroma/sense|sense]].
+no component of cy requires a network to start. with every network unreachable the agent opens its book, authors, queries and asks its mind; delivery waits and is retried by [[cy/specs/sense|sense]].
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
@@ -74,7 +74,7 @@ the command and the application keep one robot home (`~/cyb`) through one librar
 
 ## CY-AGENT-5 · the home of an older robot opens
 
-a home written by an older robot opens without loss. each old file is imported once, its original bytes are retained, and its old writing path is closed: the log of the graph ([[cy/specs/chroma/memory|memory]]), the text sidecar (memory), the name and the key ([[cy/specs/soul|soul]]), the vault file ([[cy/specs/vault|vault]]), the relay and sync marks ([[cy/specs/chroma/sense|sense]]). a host stops old writers before the import; once imported, a home is not opened by a robot older than the import.
+a home written by an older robot opens without loss. each old file is imported once, its original bytes are retained, and its old writing path is closed: the log of the graph ([[cy/specs/memory|memory]]), the text sidecar (memory), the name and the key ([[cy/specs/soul|soul]]), the vault file ([[cy/specs/vault|vault]]), the relay and sync marks ([[cy/specs/sense|sense]]). a host stops old writers before the import; once imported, a home is not opened by a robot older than the import.
 
 | case | kind | given | when | then |
 |---|---|---|---|---|

@@ -9,7 +9,7 @@ date: 2026-12-21
 ---
 # vault
 
-vault keeps what must stay secret: the keys of the robot's neurons and each neuron's sealed entries — passwords, spells, one-time-code secrets. [[cy/specs/chroma/sigma|sigma]] shows and spends; vault holds and signs. a key is used only inside an act [[cy/specs/ward|ward]] admitted.
+vault keeps what must stay secret: the keys of the robot's neurons and each neuron's sealed entries — passwords, spells, one-time-code secrets. [[cy/specs/sigma|sigma]] shows and spends; vault holds and signs. a key is used only inside an act [[cy/specs/ward|ward]] admitted.
 
 ## CY-VAULT-1 · a key file is created once and never replaced
 
@@ -59,7 +59,7 @@ the sealed vault is a subject-qualified namespace of the book, in the same datab
 
 ## CY-VAULT-6 · plaintext never leaves the vault
 
-a secret is never a graph payload, a particle, a log line, a task context or a runtime checkpoint. a record of an act holds its kind and status, never its secret. a line typed into [[cy/specs/chroma/com|com]] that carries a secret is taken before it is echoed or logged. a view that showed a secret clears it on exit or on a change of the binding; a copied secret is cleared from the clipboard after its timeout if it is still there.
+a secret is never a graph payload, a particle, a log line, a task context or a runtime checkpoint. a record of an act holds its kind and status, never its secret. a line typed into [[cy/specs/com|com]] that carries a secret is taken before it is echoed or logged. a view that showed a secret clears it on exit or on a change of the binding; a copied secret is cleared from the clipboard after its timeout if it is still there.
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
