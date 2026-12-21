@@ -18,7 +18,7 @@ the contract of the agent, one page per component of the [[cy/specs/anatomy|anat
 | [vault](vault.md) | key custody, the sealed vault in the book, one-time codes | draft |
 | [soma](soma.md) | the mind: durable tasks of a model with tools, recall, schedules | draft |
 | [state](state.md) | verified sight of other networks | doctrine, not built |
-| [body](body.md) | the machine; stays in cyb | placeholder |
+| [body](body.md) | the physical computer the agent runs on | placeholder |
 | [chroma](chroma/README.md) | the 3×3 grid and the link between slots | draft |
 | [com](chroma/com.md) | the one input, the verbs, the door to the stack | draft |
 | [memory](chroma/memory.md) | the book: one durable graph of every neuron | draft |

@@ -9,7 +9,7 @@ date: 2026-12-21
 ---
 # the agent
 
-cy is the mind over a [[neuron]]'s book. it reads the [[cybergraph]], decides, proposes the next [[cyberlink]], speaks it as a [[signal]], holds what the neuron owns and keeps secret what must stay secret. it is one library and one command, and it runs anywhere a terminal opens. [[cyb]] is cy with a body: the application links cy as its core and adds the window, the worlds and the miners of the body.
+cy is the mind over a [[neuron]]'s book. it reads the [[cybergraph]], decides, proposes the next [[cyberlink]], speaks it as a [[signal]], holds what the neuron owns and keeps secret what must stay secret. it is one library and one command, and it runs anywhere a terminal opens. [[cyb]] is cy whose terminal interface is extended to a graphical one: the application is built on cy as its core and adds the window and the worlds.
 
 ## the eight functions
 
@@ -93,7 +93,7 @@ the smallest cy that is an agent and not a wallet or a database, in the order it
 | 4 | a mind: soma answers over the book through a model and links the answer | yes |
 | 5 | a signal out: voice forms it, sense sends it | yes |
 | 6 | a balance and a history: sigma shows what is held, log what was done | yes |
-| 7 | a next move: seer proposes the link worth making, plan holds standing orders | schedules of soma yes; seer stays in the body of cyb |
+| 7 | a next move: seer proposes the link worth making, plan holds standing orders | schedules of soma yes; seer runs in the cyb application |
 
 ## the standard reflexes
 

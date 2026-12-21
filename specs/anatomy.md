@@ -32,7 +32,7 @@ the centre, spacetime, is a slot and not an organ: it hosts whatever renders.
 |---|---|---|
 | [[cy/specs/soma\|soma]] | the mind: durable tasks of a model with tools over the book | contract and code |
 | glia | the model runtime soma calls | its own repository, [[glia]] |
-| seer | the proposer of the next link worth making | its own repository; runs in the body of cyb |
+| seer | the proposer of the next link worth making | its own repository; runs in the cyb application |
 | [[cy/specs/soul\|soul]] | who the robot is: name, attached neurons, selection, policy | contract and code; the declaration as a file is open |
 | [[cy/specs/ward\|ward]] | the authority of every act | contract and code |
 
@@ -47,7 +47,7 @@ the centre, spacetime, is a slot and not an organ: it hosts whatever renders.
 | organ | is | first release |
 |---|---|---|
 | [[cy/specs/vault\|vault]] | keys and the sealed vault of each neuron | contract and code |
-| [[cy/specs/body\|body]] | the machine: silicon, sensors, energy, mining | stays in cyb |
+| [[cy/specs/body\|body]] | the physical computer the agent runs on: silicon, sensors, energy, mining | page; its telemetry and miners run in the cyb application |
 
 ## banned words
 
