@@ -7,7 +7,7 @@ date: 2026-12-21
 ---
 # the map — clauses of cy to code and tests
 
-one row per case of `specs/`. code and test are paths in cyb at `salvage/20260916-neuron-cell-p13` (commit `bd9421ca`), where the convergence of September 2026 sits until it moves into `cy/rs`; rows marked `cyb master` come from cyb's default branch. proof is a receipt in this folder at a named commit of cy; there is none yet, so every row is `open`. the closure audit of 2026-09-13 (soft3 `docs/vault-spell`, `audit/neuron-cell/implementation.md`) ran these tests against the siblings of that day; it is not a receipt of cy.
+one row per case of `specs/`. code and test are paths in cyb at `salvage/20260916-neuron-cell-p13` (commit `bd9421ca`), where the convergence of September 2026 sits until it moves into `cy/rs`; rows marked `cyb master` come from cyb's default branch. proof is a receipt in this folder at a named commit of cy; there is none yet, so every row is `open`. the closure audit of 2026-09-13 (soft3 `docs/vault-spell`, `audit/neuron-cell/implementation.md`) ran these tests against the siblings of that day; it is not a receipt of cy. the branch is published at `cyberia-to/cyb` and its head is that commit; on 2026-12-21 every test named below was checked to exist there — the two rows marked `cyb master` on cyb's default branch — from a clone of cyb, not from this repository, which holds no code and can prove nothing until the first receipt.
 
 | requirement | code | test | proof | state |
 |---|---|---|---|---|

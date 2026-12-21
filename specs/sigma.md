@@ -89,9 +89,9 @@ private notes are encrypted under H(`cyb/private-wallet/1` ‖ subject ‖ netwo
 | CY-SIGMA-7.3 | negative | a malformed, duplicate or excess note, or a stale snapshot | it is imported | the catalog is unchanged |
 | CY-SIGMA-7.4 | negative | the binding revoked | the notes are opened | access is refused and the original custody kept |
 
-## CY-SIGMA-8 · the wallet restores from the book
+## CY-SIGMA-8 · the sum restores from the book
 
-on open the wallet rebuilds from the book: settlement reasons already credited, the heights of original mints, the projection of the tok mint ledger. a publication that failed never advances the wallet.
+on open sigma rebuilds the sum from the book: settlement reasons already credited, the heights of original mints, the projection of the tok mint ledger. a publication that failed never advances the sum.
 
 | case | kind | given | when | then |
 |---|---|---|---|---|

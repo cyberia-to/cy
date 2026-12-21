@@ -30,11 +30,9 @@ the contract of each is a page of [`specs/`](specs/README.md), named by the [ana
 | path | holds |
 |---|---|
 | `specs/` | the contract: one page per organ of the anatomy, all on one level |
-| `tests/` | vectors every implementation passes: the old graph log, vault ciphertext, a signed action |
-| `rs/` | cy in Rust: one crate, its organs as folders — com, voice, sense, sigma, memory, soul, ward, vault, soma |
-| `cli/` | the `cy` command, depending on `../rs` |
-| `projects/` | the projects of cy |
 | `audit/` | the map of clauses to code and tests, and receipts |
+
+that is the whole folder today: the contract and its map. the first release adds the code beside them — `rs/`, cy in Rust, one crate with its organs as folders (com, voice, sense, sigma, memory, soul, ward, vault, soma); `cli/`, the `cy` command, depending on `../rs`; `tests/`, the vectors every implementation passes, the old graph log, a signed action and the vault ciphertext [CY-VAULT-4.1](specs/vault.md) opens among them; and `projects/`, the projects of cy. until the code moves here it sits in [[cyb]], mapped case by case in [`audit/map.md`](audit/map.md).
 
 ## the boundary
 
