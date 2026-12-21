@@ -1,10 +1,10 @@
 ---
 title: name
 tags: cy, spec, core
-alias: robot name, agent name, name organ, cy/chroma/name, cy/specs/chroma/name
+alias: robot name, agent name, name organ, cy/chroma/name, cy/specs/chroma/name, cy/specs/name
 crystal-type: spec
 crystal-domain: cyber
-status: draft
+status: open
 ---
 # name
 
@@ -12,6 +12,6 @@ the agent's name is a resolver over the graph, never a setting: a naming link in
 
 [[cyb]] draws the name as the avatar; on the command line it is the prefix of the prompt. it moved from the robot to the agent on 2026-10-07: a headless agent must know who it is.
 
-## CY-NAME-1 · the name resolves through the graph
+## the name resolves through the graph
 
 placeholder. in the first release the robot's name is the `name` of its [[cy/specs/soul|soul]] record, set by `neuron name`; the name as an owned naming link waits for the soft3 genesis.

@@ -1,10 +1,10 @@
 ---
 title: state
 tags: cy, core
-alias: cy state, state access, state-query, proof-router
+alias: cy state, state access, state-query, proof-router, cy/specs/state
 crystal-type: reference
 crystal-domain: cyber
-status: draft
+status: open
 ---
 # state — how the robot reads external truth
 

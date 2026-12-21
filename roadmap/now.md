@@ -1,10 +1,10 @@
 ---
 title: now
 tags: cy, spec, core
-alias: cy now, context indicator, the context, cy/chroma/now, cy/specs/chroma/now
+alias: cy now, context indicator, the context, cy/chroma/now, cy/specs/chroma/now, cy/specs/now
 crystal-type: spec
 crystal-domain: cyber
-status: draft
+status: open
 ---
 # now
 
@@ -23,6 +23,6 @@ what now is for, and the list only grows:
 - the address of attention: two robots on one particle are in the same place, which is what presence means in a graph
 - the seed of [[cy/specs/sense|sense]]: a message attaches to the particle it was spoken on
 
-## CY-NOW-1 · now as an organ
+## now as an organ
 
 placeholder. the application tracks a current particle; now as one organ of cy that com, soma, voice and memory read is not in the first release.

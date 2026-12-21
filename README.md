@@ -7,32 +7,34 @@ crystal-type: entity
 crystal-domain: cyber
 ---
 # cy
-
+cy is the agent of a robot: it holds the robot's neurons and their keys, keeps one book of their signals, admits every act, answers questions with a local model, and runs the other tools of the stack. it is one command and one library, and needs no display: it runs on a server, a phone, over ssh. [[cyb]] is cy whose terminal interface is extended to a graphical one: the application is built on the cy library.
 the mind over the book. cy acts for a [[neuron]]: it reads the [[cybergraph]] the neuron keeps, decides, proposes the next [[cyberlink]], speaks it as a [[signal]], holds what the neuron owns and keeps secret what must stay secret. it is one library and one command, and it runs anywhere a terminal opens — a server, a phone, over ssh. [[cyb]] is cy whose terminal interface is extended to a graphical one: the application is built on cy as its core and adds the window and the worlds.
 
 ## what it does
 
-| function | what | command |
+| function | commands | page |
 |---|---|---|
-| neurons | the robot holds several neurons: create, attach, observe, select, revoke | `cy neuron`, `cy identity` |
-| the book | one durable graph for every neuron | `cy link`, `query`, `log`, `state`, `pull` |
-| authority | every act admitted, performed once under a current grant, answered | inside every command |
-| value | balance, payment, settlement, referral, private notes | `cy balance`, `send`, `earn`, `notes` |
-| secrets | key custody and a sealed vault in the book | `cy identity create`, `neuron private-status` |
-| the mind | durable tasks of a model with tools, schedules, recovery | `cy task`, `? question` |
-| the wire | networks, signed delivery with receipts, mirrored history, peers | `cy net`, `cy wire up` |
-| the command | one input line and the door to the stack | `cy`, `cy tools`, `cy install`, `cy <tool>` |
+| neurons: create, attach, watch, select, suspend, revoke | `cy neuron`, `cy id` | [soul](specs/soul.md) |
+| the book: link, read, export, absorb | `cy link`, `query`, `axons`, `state`, `log`, `snapshot`, `pull` | [voice](specs/voice.md), [memory](specs/memory.md), [log](specs/log.md) |
+| authority: every act admitted once, its outcome kept | `cy neuron actions`, `result` | [ward](specs/ward.md) |
+| value: balance, payment, private notes | `cy balance`, `send`, `notes` | [sigma](specs/sigma.md) |
+| secrets: key files and a sealed vault | `cy neuron create`, `private-status` | [vault](specs/vault.md) |
+| the mind: tasks of a local model, schedules | `cy task` | [soma](specs/soma.md), [plan](specs/plan.md) |
+| the command: one input and the door to the stack | `cy`, `cy tools`, `install`, `cy TOOL` | [com](specs/com.md) |
 
-the contract of each is a page of [`specs/`](specs/README.md), named by the [anatomy](specs/anatomy.md).
+every command, its output and its exit status: [surface](specs/surface.md). what is not in 0.1: [`roadmap/`](roadmap/).
 
 ## the folder
 
 | path | holds |
 |---|---|
-| `specs/` | the contract: one page per organ of the anatomy, all on one level |
+| `specs/` | the contract of 0.1: the surface and one page per organ, all on one level |
+| `roadmap/` | what is not in 0.1, one page per question |
+| `tests/` | vectors every implementation passes: an old graph log, a vault with its phrase, a snapshot |
+| `rs/` | cy in Rust: one crate, its organs as folders — com, voice, sense, sigma, memory, soul, ward, vault, soma |
+| `cli/` | the `cy` command, depending on `../rs` |
+| `projects/` | the projects of cy |
 | `audit/` | the map of clauses to code and tests, and receipts |
-
-that is the whole folder today: the contract and its map. the first release adds the code beside them — `rs/`, cy in Rust, one crate with its organs as folders (com, voice, sense, sigma, memory, soul, ward, vault, soma); `cli/`, the `cy` command, depending on `../rs`; `tests/`, the vectors every implementation passes, the old graph log, a signed action and the vault ciphertext [CY-VAULT-4.1](specs/vault.md) opens among them; and `projects/`, the projects of cy. until the code moves here it sits in [[cyb]], mapped case by case in [`audit/map.md`](audit/map.md).
 
 ## the boundary
 

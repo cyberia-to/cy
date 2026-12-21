@@ -9,101 +9,59 @@ date: 2026-12-21
 ---
 # ward
 
-ward decides whether an exact act may happen now, by an attached [[neuron]], under the current policy of the [[cy/specs/soul|soul]]. a runtime evaluates and asks; the host acts; ward is where the host checks. it is the one place permission lives, for every runtime of the robot.
+ward decides whether one act may happen, and makes it happen at most once. every effect cy has on the world goes through it. commands: `neuron actions` and `neuron result` of [[cy/specs/surface|surface]]; every write command passes through it.
 
-## the principle
+## terms
 
-a runtime cannot touch the world. [[nox]], [[rune]], [[inf]], [[glia]] through [[cy/specs/soma|soma]] and [[wysm]] evaluate; when one needs the world it requests an act. the host binds the act to a subject, a network, a binding revision, a policy, a grant and exact arguments, and keeps the live authority handle itself. what a program can see — its `~caps` slot, a model's tool list, a manifest — describes rights; it is not them. editing a noun, replaying a checkpoint or returning a fabricated tool result cannot enlarge authority.
+- act — one effect for one attachment. cy 0.1 has four kinds:
 
-ward checks at the point that can still prevent the act, and checks the current state, not a remembered one. a past signature or receipt keeps explaining history after revocation; a new act needs a current grant.
-
-| runtime | evaluates | its boundary |
+| kind | made by | effect |
 |---|---|---|
-| nox, rune | structural computation and its continuations | the act context bound by the host, whatever the subject slot holds |
-| inf | graph queries | the granted read scope |
-| glia through soma | model inference | the captured model and context, and the task's tool list |
-| wysm | WebAssembly modules | only the imports a supported sandbox host admits |
-| native host code | console, files, devices | the process itself; trusted, with scoped grants on top |
+| `native/signal` | `link` | a signal of the neuron in the book |
+| `native/pay` | `send`, `notes spend` | a payment of the neuron |
+| `vault/access` | `notes`, `neuron private-status` | the sealed vault opened for one operation |
+| `host/tool` | a tool call of a task | one tool of [[cy/specs/soma\|soma]] run |
 
-an in-process native adapter has the operating system rights of its process; untrusted native code needs process confinement. a console grant never becomes a task's tool grant.
+- request — the 32-byte id of an act, chosen once when the act is asked.
+- state of an act — `admitted` (recorded, not tried), `unknown` (tried, outcome not recorded), `completed` (outcome recorded, success or refusal).
+- the act is signed over H(`cyb/robot-action/1`, act) by the key of its attachment.
 
-## the acts
+an act is admitted with its attachment, the attachment's revision and its exact arguments; when it runs, the attachment must still be `attached` at that revision, with access `control`.
 
-| act | performs | owner of the adapter |
-|---|---|---|
-| `native/signal` | publish a signal of the neuron | [[cy/specs/voice\|voice]] |
-| `native/pay` | pay from the neuron | [[cy/specs/sigma\|sigma]] |
-| `vault/access` | open the neuron's sealed vault or notes | [[cy/specs/vault\|vault]] |
-| `shell/eval` | run one line in the robot's shell | the host (in cyb, nushell and rune) |
-| host tool | a tool a task of soma calls | [[cy/specs/soma\|soma]] |
-
-granting an act cannot create a missing adapter or verifier. a new act is a new adapter with its arguments, results, bounds and reconciliation stated on its owner's page.
-
-## CY-WARD-1 · admission freezes the act
-
-an act is first admitted under the caller's request key. admission records the subject, network, binding revision, policy, grant (H of attachment, revision, policy, evidence), kind and exact payload. retrying the same request returns the original admission; the same request with any changed input is a conflict.
+## CY-WARD-1 · one request, one act
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-WARD-1.1 | positive | an admitted act | it is admitted again with the same input | the original admission comes back |
-| CY-WARD-1.2 | negative | an admitted act | the same request arrives with another payload | it is refused |
+| CY-WARD-1.1 | positive | `notes spend` printed `private request R` | it is asked again with the same R | the first result comes back; one payment exists |
+| CY-WARD-1.2 | negative | request R admitted with amount 5 | R arrives with amount 6 | refused; `neuron result R` shows amount 5 |
+| CY-WARD-1.3 | positive | two processes run the same admitted act | they race | exactly one performs it; both report its one outcome |
 
-## CY-WARD-2 · dispatch checks the current grant, once
-
-dispatch runs under one lock shared by every handle on the database. it re-reads the admission, requires the current binding context to equal the admitted one, requires the key to match the stored locator and subject, signs H(`["cyb/robot-action/1", action]`), verifies the signature, publishes a one-use dispatch claim, and only then performs. two equal requests never both perform.
-
-| case | kind | given | when | then |
-|---|---|---|---|---|
-| CY-WARD-2.1 | positive | two threads dispatch the same admitted act | they race | exactly one performs it |
-| CY-WARD-2.2 | negative | revocation and dispatch race | they run | dispatch either completes before the revocation or is refused after it |
-| CY-WARD-2.3 | negative | a key from the wrong custody | dispatch is called | it is refused before any effect |
-
-## CY-WARD-3 · unknown is a state, not a failure
-
-a claim is durable before the act is performed. if the process dies after the claim, the act is unknown on reopen; it is never performed again by recovery. an unknown act is resolved only by a correlated observation: the exact bytes found in the book, or a receipt from the destination.
+## CY-WARD-2 · unknown is reported, never repeated
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-WARD-3.1 | negative | a crash after the claim | the robot reopens and recovers | the act is reported unknown and is not performed again |
-| CY-WARD-3.2 | positive | an unknown signal whose bytes reached the book | reconciliation runs | the act resolves to success with the original signal |
+| CY-WARD-2.1 | negative | a process killed after it tried act R | cy runs again and `task recover` runs | `neuron result R` says `unknown`; the act is not performed again |
+| CY-WARD-2.2 | positive | R unknown and its signal in the book | `neuron result R` | `completed`, with that signal |
 
-## CY-WARD-4 · revocation stops the future, keeps the past
-
-a suspended, detached or revoked binding cannot dispatch, even an act it admitted earlier. what it already did keeps its author, and a historical result can still be read and resolved. a newer revision does not inherit permission for an act admitted under an older one.
+## CY-WARD-3 · revocation stops the future and keeps the past
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-WARD-4.1 | negative | an act admitted, then the binding revoked | dispatch is called | it is refused |
-| CY-WARD-4.2 | positive | a delivered act, then the binding revoked | its receipt is looked up | the historical success is found |
+| CY-WARD-3.1 | negative | alice selected, then `neuron revoke A` | `link a b` | status 1; `cy state` unchanged |
+| CY-WARD-3.2 | positive | a link by alice, then `neuron revoke A` | `cy log` and `neuron result` of that link | the signal is listed; the result is `completed` |
+| CY-WARD-3.3 | negative | `neuron revoke A` races an act of alice | both run | the act either completes before the revocation or is refused after it, never half |
 
-## CY-WARD-5 · the authority of a running program
-
-a program or a task runs under a runtime authority captured from one attachment: its policy (epoch, allowed acts, allowed progs), its device and its key. every action of the engine is checked against the live record: the binding attached and in control, the same key and locator, the device listed, neuron, network, policy and epoch unchanged, the act and the prog allowed. the check and the commit happen under the same lock. after restart or a change of the attachment, a captured authority is stale and refused; changing the UI selection does not change it.
-
-| case | kind | given | when | then |
-|---|---|---|---|---|
-| CY-WARD-5.1 | positive | a program running under its authority | another neuron is selected | the program keeps running as its own neuron |
-| CY-WARD-5.2 | negative | a device not listed on the attachment | the engine is asked to act | the act is denied |
-| CY-WARD-5.3 | negative | the binding revoked | the program's next effect is attempted | it is denied before the physical effect |
-
-## CY-WARD-6 · a key is not a grant
-
-holding a key handle authorizes nothing. a key is used only inside a dispatch or a private access that ward admitted, and it never enters a checkpoint, a receipt or a payload. opening the raw database or constructing a new authority object is not a capability given to programs.
+## CY-WARD-4 · an act stays with its attachment
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-WARD-6.1 | negative | a program holding a valid key handle | it publishes without an admitted act | nothing is published |
+| CY-WARD-4.1 | positive | a task asked by alice, then `neuron use` bob | the task runs | its acts are alice's; `cy log` shows alice's neuron |
+| CY-WARD-4.2 | negative | an attachment whose devices do not list `CYB_DEVICE` | it acts | refused |
 
-## CY-WARD-7 · a shell line is a trusted local launch
-
-a line evaluated by the robot's shell is admitted as `shell/eval` with its exact bytes and captured attachment before the interpreter starts. its result is `cyb/shell-result/1`: whole frames up to 256 KiB, the total observed, and what was omitted. the result is not a signal of a new author. revocation prevents a new launch and cannot erase an observed result; a lost result stays unknown and is not retried.
+## CY-WARD-5 · a key is not a grant
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-WARD-7.1 | positive | an admitted line | it runs | its result is recorded with the line |
-| CY-WARD-7.2 | negative | a line admitted, another line launched under its claim | the launch is attempted | it is refused |
-| CY-WARD-7.3 | positive | output over 256 KiB | it is recorded | the record is truncated and says so |
+| CY-WARD-5.1 | negative | a key file readable by a task's tool | the tool tries to publish | nothing is published; the only way to an act is an admitted request |
 
-## CY-WARD-8 · asking the neuron, manifests, proofs
-
-placeholder. the prompt that asks the neuron for a missing right and binds the answer to the exact pending request; the manifest of rights a program requests and the scan that diffs it against the grant; the proof that a computation used only the rights it was granted. none is in the first release; a pending act without a grant stays undispatched.
+[[cy/specs/soul|soul]] holds the attachments · [[cy/specs/vault|vault]] holds the keys
