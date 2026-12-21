@@ -1,10 +1,10 @@
 ---
 title: body
 tags: cy, spec, core
-alias: cy body
+alias: cy body, cy/specs/body
 crystal-type: spec
 crystal-domain: cyber
-status: draft
+status: open
 ---
 # body
 
@@ -12,6 +12,6 @@ the body is the physical computer the agent runs on: its silicon, sensors and en
 
 the body's abilities are progs of its [[neuron]]; [[radio]] is its antennas. its readings are rows of [[cy/specs/sigma|sigma]], its standing mining order a seed of [[cy/specs/plan|plan]], and what its miners find is authored through [[cy/specs/voice|voice]] under the selected neuron.
 
-## CY-BODY-1 · the body as an organ of cy
+## the body as an organ of cy
 
 placeholder. telemetry, the zheng prover and the seer miner as parts of cy that run on any machine, a headless one included. in the first release their code still runs inside the cyb application, on top of cy.

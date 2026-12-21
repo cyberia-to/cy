@@ -1,7 +1,7 @@
 ---
 title: soma
-tags: cy, spec, core
-alias: cy soma, the mind, tasks, cy task
+tags: cy, spec, core, mind
+alias: cy soma, the mind, cy mind, tasks, cy task
 crystal-type: spec
 crystal-domain: cyber
 status: draft
@@ -9,106 +9,72 @@ date: 2026-12-21
 ---
 # soma
 
-soma is the mind of the agent: durable tasks a model works through with tools, over the book, on the robot's own silicon. nobody reads the questions: the weights are the robot's and the compute is the robot's. soma calls the model through [[glia]]; the execution, budgets and recovery of a task are the engine of [[neuron]]; soma composes them for cy, and both faces — `cy task` and the application's chat — drive the same body.
+soma answers questions with a model on the robot's own machine, as durable tasks: a task survives the process, is driven to an answer, and is owned by one neuron. the model runs through [[glia]]; the engine of tasks is [[soma]]'s kernel; cy and the [[cyb]] chat drive the same tasks in the same book. commands: the `task` rows of [[cy/specs/surface|surface]].
 
-## the task
+## terms
 
-a task belongs to one neuron: it is admitted under the attachment and revision captured when it was asked, and it carries its model, its context, its tools and its budget. it has an id and a revision; it is data and never a new subject. a task is driven to an answer, may spawn child operations (model calls, tool calls), and ends in a terminal application result together with a terminal engine record.
+- task — a question of one attachment, with the model, the workspace and the tools fixed when it is asked. it has a 64-hex id and a control revision, one up with every control.
+- control — `cancel` or `steer`, naming the revision it acts on.
+- workspace — the current directory of `cy task ask`, resolved to its canonical path.
+- tool — a function the model may call. cy 0.1 has two: `workspace.read PATH` returns a file under the workspace; `text.hash TEXT` returns its hemera hash.
 
-| command | what it does | needs a key |
-|---|---|---|
-| `cy task ask TEXT` | pin the configured model and workspace, admit a task, drive it | yes |
-| `cy task submit INPUT.json` | admit a task from a full input manifest | yes |
-| `cy task run TASK` | resume known runnable work | yes |
-| `cy task cancel TASK REV` | cancel at the exact control revision | yes |
-| `cy task steer TASK REV TEXT` | add guidance at the exact revision | yes |
-| `cy task model TASK REV PATH` | change the model of a task | yes |
-| `cy task context TASK REV FILE` | replace the full context manifest | yes |
-| `cy task schedule FILE` · `due TIME` · `enable SCHEDULE OCCURRENCE true\|false` | standing orders | yes |
-| `cy task recover` | resume durable admissions after a crash | yes |
-| `cy task list` · `show TASK` · `schedules` · `prepared` | read | no |
+| parameter of `ask` | value |
+|---|---|
+| model | `SOMA_MODEL`, else the path in `~/cyb/model`, else glia's default |
+| rounds | 32 model calls at most |
+| budget | 100 000 instructions |
+| session deadline | 600 s; the task stays when it passes |
+| recall | at most 3 earlier exchanges of the same neuron |
 
-every command takes `--attachment ID`; the selected attachment is the default.
+| command | prints |
+|---|---|
+| `task ask TEXT` | stderr `task ID`, then the answer on stdout |
+| `task list` | a JSON array of tasks |
+| `task show TASK` | `{"task":…,"status":S,"observations":[…]}` |
+| `task run TASK` | the answer |
+| `task cancel TASK REV` · `steer TASK REV TEXT` | the control as JSON |
+| `task recover` | the resumed admissions as JSON |
 
 ## CY-SOMA-1 · a task survives the process
 
-a task, its charges and its unknown attempts survive restart. reopening places a fresh worker generation and fences the previous one; it keeps the budget already spent and never raises it. merely reading tasks creates no key, places no worker and spends no budget.
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-SOMA-1.1 | positive | `task ask` killed after its first model call | `task run ID` | the answer prints; `task show ID` has the same id and the same neuron |
+| CY-SOMA-1.2 | positive | alice revoked after asking | `task list`, `task show ID` | both print; `task run ID` exits 1 |
+| CY-SOMA-1.3 | positive | an empty home | `task list` | `[]`; no key file, no worker |
+
+## CY-SOMA-2 · unknown work is not rerun
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-SOMA-1.1 | positive | a task half done | the process restarts and runs it | it completes with the same id and the same subject |
-| CY-SOMA-1.2 | negative | a reopened task | a larger instruction budget is asked | the budget stays as it was |
-| CY-SOMA-1.3 | positive | the attachment revoked | tasks are listed and shown | they are readable; none can run |
+| CY-SOMA-2.1 | negative | a tool call in flight when the process died | `task run ID` | stderr names the operation as unknown; status 1; the tool did not run again |
+| CY-SOMA-2.2 | negative | a model that does not answer within 600 s | `task ask` | status 1; `task show` lists the task, not finished |
 
-## CY-SOMA-2 · unknown work is never rerun
-
-`run` and `recover` never re-enqueue a model or tool attempt left unknown by an earlier process. an unresolved operation, or the end of the session deadline, exits with a non-zero status and keeps the task for inspection and reconciliation.
+## CY-SOMA-3 · controls name their revision
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-SOMA-2.1 | negative | a tool call in flight when the process died | the task is run again | the call is reported unknown and not repeated |
+| CY-SOMA-3.1 | negative | a task at revision 2 | `task steer ID 1 "shorter"` | status 1, `stale control revision`; revision still 2 |
+| CY-SOMA-3.2 | positive | a task at revision 2 | `task cancel ID 2` | status 0; `task show` status cancelled; revision 3 |
 
-## CY-SOMA-3 · controls are exact
-
-cancel, steer, model and context name the control revision they act on and fail on any other. a task with a terminal result is not steered; a follow-up task is asked instead. an input file is at most 8 MiB and decoded with the owner schemas; syntax is checked before any effect.
-
-| case | kind | given | when | then |
-|---|---|---|---|---|
-| CY-SOMA-3.1 | negative | a stale revision | the task is steered | it fails and the task is unchanged |
-| CY-SOMA-3.2 | positive | the same submit sent twice | it is admitted | one task exists |
-
-## CY-SOMA-4 · what is pinned at admission stays
-
-the model, the context, the workspace and the attachment are fixed when a task is admitted. selecting another neuron, choosing another model or changing the workspace afterwards does not retarget queued work. the model chosen for new tasks is `SOMA_MODEL`, else the file named in `~/cyb/model`, else the default model of glia. the workspace of `ask` is pinned by H(canonical root path); its files are read as observed input, with an optional exact hash check.
+## CY-SOMA-4 · what is fixed at asking stays
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-SOMA-4.1 | positive | a queued task of neuron A on model M | B is selected and model N chosen | the task runs as A on M |
+| CY-SOMA-4.1 | positive | a task asked by alice with model M | bob is selected and `SOMA_MODEL` set to N, then `task run ID` | the task runs as alice on M |
 
 ## CY-SOMA-5 · tools are a closed list
 
-a task calls only the tools of its list, each named with its schema hash; any other name or schema fails the call. the first release has two: `workspace.read` reads a file under the pinned workspace root, and `text.hash` hashes a text. a console grant never becomes a tool grant.
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-SOMA-5.1 | positive | a file `note.txt` holding `42` in the workspace, a model that calls `workspace.read note.txt` | `task ask "what is in note.txt"` | the answer holds `42` |
+| CY-SOMA-5.2 | negative | a model that calls `workspace.read ../secret` or a tool not on the list | the task runs | the call fails; nothing outside the workspace is read |
+
+## CY-SOMA-6 · recall stays with its neuron
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-SOMA-5.1 | positive | a model that calls `workspace.read` on a file | the task runs | the answer contains the file's content |
-| CY-SOMA-5.2 | negative | a model that calls an unlisted tool | the task runs | the call fails and nothing outside the list runs |
+| CY-SOMA-6.1 | positive | alice told the model "my cat is Tom" in an earlier task | alice asks "what is my cat's name" | the earlier exchange is in the model's context |
+| CY-SOMA-6.2 | negative | bob said it | alice asks | it is not in the context |
 
-## CY-SOMA-6 · bounds
-
-a headless driving session lasts at most ten minutes; a model call has its own pinned deadline and token and output bounds; the inference deadline is cooperative and does not preempt the GPU. a body of the application holds at most 64 active owners, 32 queued commands and 64 presentation events.
-
-| case | kind | given | when | then |
-|---|---|---|---|---|
-| CY-SOMA-6.1 | negative | a task that outruns the session | the deadline passes | the command exits non-zero and the task is kept |
-
-## CY-SOMA-7 · an answer is final only when both records say so
-
-streaming text is provisional. an answer is complete when the application result and the engine's terminal record both exist; an observed answer alone is not reported as a finished invocation.
-
-| case | kind | given | when | then |
-|---|---|---|---|---|
-| CY-SOMA-7.1 | negative | text streamed, engine record missing | the task is shown | it is not shown as complete |
-
-## CY-SOMA-8 · recall is pinned to its subject
-
-before asking the model, soma recalls past exchanges by concept overlap with the question, at most three, from the captured subject and network or from legacy local observations labelled as such. a completed task stays recallable even when its question-and-answer links were not projected into the graph.
-
-| case | kind | given | when | then |
-|---|---|---|---|---|
-| CY-SOMA-8.1 | positive | a fact said only in an earlier exchange of the same neuron | a question needs it | the fact is in the model's context |
-| CY-SOMA-8.2 | negative | the fact said by another neuron | the question is asked | it is not recalled |
-
-## CY-SOMA-9 · the answer enters the graph as an act of its own
-
-linking question, answer and concepts into the book is a separate act of [[cy/specs/voice|voice]], admitted by ward under the captured attachment; it is not the receipt of the task's completion. a denied or interrupted projection leaves the task complete.
-
-| case | kind | given | when | then |
-|---|---|---|---|---|
-| CY-SOMA-9.1 | positive | a completed task | its projection is denied | the task stays complete and recallable |
-
-## open
-
-- tools beyond the two: the graph through inf, links through voice, other runtimes through ward.
-- the four loops of soma (perception-action, homeostasis, attention, market) as rune programs.
-- the soul as the file that names the model and what may be done unasked.
+[[cy/specs/plan|plan]] schedules tasks · [[cy/specs/ward|ward]] admits their tool calls

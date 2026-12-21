@@ -9,97 +9,73 @@ date: 2026-12-21
 ---
 # soul
 
-the soul is who the robot is and what it holds: its name, the neurons it attaches, which one it acts as by default, and the policy under which it may act. it is data in the robot's own book, never a key. [[cy/specs/ward|ward]] enforces what the soul permits; [[cy/specs/vault|vault]] keeps the keys the soul points at.
+the soul is the robot's record of who it acts as: a name, the attachments, and the one selected. it lives in the book; it holds no key. commands: the `neuron` and `id` rows of [[cy/specs/surface|surface]].
 
-the soul is one of the four things a robot is carried by — the name and the soul, the vault's keys, the book — copy them to any machine and the robot wakes up whole.
+## terms
+
+- robot — the agent of one home. it has no key and no neuron of its own; it acts only as an attached neuron.
+- attachment — one neuron on one network, as the robot holds it: its id, the subject neuron, the network, the access (`control` with a key file, `watch` without), the state, the revision, the device labels and the key file path.
+- network — a 64-hex id. a neuron created or attached with no network gets its private network, derived from the neuron.
+- state — `attached`, `suspended`, `revoked` or `detached`. `revoked` is final.
+- revision — a counter of the attachment, one up with every change to it.
+- selected — the attachment a command acts as when it names none.
 
 ## the record
 
-the soul is one hash-chained record, `cyb/robot-registry/1`, in an application namespace of the book:
+one record per home, `cyb/robot-registry/1`, canonical JSON, at most 8 MiB:
 
-| field | holds |
-|---|---|
-| name | the robot's name, at most 128 bytes |
-| selected | the attachment acted as by default, or none |
-| attachments | at most 4096, sorted by their id |
-
-an attachment is one binding plus what the robot keeps about it locally:
-
-| field | holds |
-|---|---|
-| id | H(domain, subject, network) — a lookup key, never a subject |
-| binding | subject, network, revision, access (observe or control), state, policy, evidence |
-| key_ref | the locator of the key in vault, at most 2048 bytes; none for observation |
-| devices | at most 256 labels of at most 128 bytes each |
-| proof | for control: the signed statement of key possession |
-
-every change of the record is a command — rename, select, attach, state, admit, dispatch, outcome — that names its predecessor, its request and the revision it expects. the encoding is canonical JSON; a record is at most 8 MiB.
+| field | holds | bound |
+|---|---|---|
+| `name` | the robot's name | 128 bytes |
+| `selected` | an attachment id, or none | — |
+| `attachments` | sorted by id | 4096 |
+| attachment `id` | H(domain, subject, network) | 32 bytes |
+| attachment `key_ref` | the key file path; none when watching | 2048 bytes |
+| attachment `devices` | labels | 256 of 128 bytes |
 
 ## CY-SOUL-1 · the robot has no key
 
-the name, the configuration and the attachments are data. the record carries no signing identity and creates no root neuron; the robot acts only as one of its attached neurons.
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-SOUL-1.1 | positive | a home with two attachments, B selected | cy runs again | `cy neuron list` prints the same two rows, B selected; no key file was created by the restart |
+| CY-SOUL-1.2 | negative | an empty home | `cy link a b` | status 1; `~/cyb/keys/` does not exist |
+
+## CY-SOUL-2 · an attachment is one neuron on one network
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-SOUL-1.1 | positive | a robot with attachments and a selection | it restarts | attachments, selection and history are back, and no key was made for the robot |
-| CY-SOUL-1.2 | negative | a fresh robot with no attachment | an authored command is run | it fails visibly; no key is invented |
+| CY-SOUL-2.1 | positive | an empty home | `neuron create alice`, `neuron create bob`, `neuron use` alice's id, `link a b` | two rows with different ids and subjects; the signal's neuron in `cy log` is alice's |
+| CY-SOUL-2.2 | positive | `keys/alice.mnemonic` attached | `neuron attach ~/cyb/keys/alice.mnemonic` again | still one row for alice, its revision one higher |
+| CY-SOUL-2.3 | positive | alice attached | `neuron attach ~/cyb/keys/alice.mnemonic N2` | a second row: alice on N2, its own id |
 
-## CY-SOUL-2 · an attachment binds one subject on one network
-
-the binding key is the pair (subject, network). a native identifier and a foreign address keep their original bytes and profile; a foreign account is never padded or rehashed into a native neuron. one native subject may be bound on several compatible networks; two devices may hold the same subject without becoming two accounts.
-
-| case | kind | given | when | then |
-|---|---|---|---|---|
-| CY-SOUL-2.1 | positive | one robot | two keys on two networks, a watch-only account and two devices are attached | each is a distinct attachment, each authors only as itself |
-| CY-SOUL-2.2 | negative | a foreign address | it is attached for control | it fails; the address may still be observed |
-
-## CY-SOUL-3 · control is proven, observation needs nothing
-
-a control attachment carries proof that its key signs the statement `cyb/robot-control/1` over subject, network, policy, key locator and devices; the proof is verified with the native identity of [[mudra]] on every read of the record. an observing attachment needs no key and no running program.
+## CY-SOUL-3 · watching needs no key
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-SOUL-3.1 | positive | a watch-only attachment | the book and balances of its subject are read | they are shown; no key is required |
-| CY-SOUL-3.2 | negative | a forged or foreign control proof | the record is read or the attachment used | it is refused before any act |
+| CY-SOUL-3.1 | positive | a neuron N of another home | `neuron watch N NET`, then `id`, `balance` | access `watch`; `id` prints `pubkey -`; `balance` exits 0 |
+| CY-SOUL-3.2 | negative | a watch attachment selected | `link a b`, `send N CYB 1` | each exits 1; the book is unchanged |
 
-## CY-SOUL-4 · states move forward, history stays
-
-a binding is attached, suspended, detached or revoked; every change names the revision it expects and fails on another. suspend and resume are reversible; a detached or revoked binding is never reattached — that is a new binding. detaching erases no authorship, balance, prog or task history. changing the key of an H(pubkey) identity attaches a new subject and cannot relabel the old one's acts.
+## CY-SOUL-4 · states move forward
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-SOUL-4.1 | positive | an attached binding | it is suspended and resumed | it acts again under the next revision |
-| CY-SOUL-4.2 | negative | a revoked binding | it is attached again | the change is refused |
-| CY-SOUL-4.3 | negative | a stale revision | a change is submitted | it fails and the record is unchanged |
+| CY-SOUL-4.1 | positive | alice attached and selected | `neuron suspend A`, `link a b`, `neuron resume A`, `link a b` | the first link exits 1, the second 0; the revision rose by two |
+| CY-SOUL-4.2 | negative | alice revoked | `neuron resume A` | status 1; state stays `revoked` |
+| CY-SOUL-4.3 | negative | alice revoked | `neuron attach ~/cyb/keys/alice.mnemonic` | status 1; state stays `revoked` |
 
-## CY-SOUL-5 · selection is a default for what comes next
-
-selecting an attachment chooses the author of future acts only. a command, a task or a queued answer keeps the attachment it captured when it was submitted; selecting another, changing the model or detaching a different subject never retargets it.
+## CY-SOUL-5 · the name
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-SOUL-5.1 | positive | a pending act of neuron A | B is selected | the act completes as A, on A's network |
-| CY-SOUL-5.2 | negative | a command submitted with no attachment | a key is chosen afterwards | the old command stays without an author |
+| CY-SOUL-5.1 | positive | any home | `neuron name mars` | prints `name mars`; `neuron list --json` has `"name":"mars"` |
+| CY-SOUL-5.2 | negative | any home | `neuron name` with 129 bytes | status 1; the name is unchanged |
 
-## CY-SOUL-6 · the record reads only canonical bytes
-
-a reader re-encodes every record and refuses one whose bytes differ, whose chain of predecessors breaks, whose revisions do not follow, or whose bounds are exceeded. a refused record is an error, never an empty robot.
+## CY-SOUL-6 · the home of an older robot
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-SOUL-6.1 | negative | a record with a non-canonical encoding | it is read | the read fails |
-| CY-SOUL-6.2 | negative | a record over a bound | it is written | the write fails before anything is published |
+| CY-SOUL-6.1 | positive | a home with `~/cyb/mnemonic` and `~/cyb/name` holding `mars` | `cy neuron list` twice | one attachment whose subject is the neuron of the phrase, selected; name `mars`; the second run prints the same |
+| CY-SOUL-6.2 | positive | an older home, and bob selected since | cy runs | bob stays selected |
+| CY-SOUL-6.3 | negative | `~/cyb/mnemonic` holding no valid phrase | cy runs | a warning on stderr; no attachment from it; the file is byte for byte the same |
 
-## CY-SOUL-7 · the old home is imported once
-
-the old `~/cyb/name` is imported once as configuration; its bytes stay, its writer path is retired, a later rename does not rewrite it. an existing key file (`~/cyb/spell`, or `~/cyb/mnemonic` of older robots) becomes the custody of the identity it always derived, bound on its private network, and is selected only when the robot had no attachment. an unreadable or invalid key is reported and kept; it never triggers a replacement.
-
-| case | kind | given | when | then |
-|---|---|---|---|---|
-| CY-SOUL-7.1 | positive | an old home with a name and a key | it is opened twice | the name is imported once; the neuron is the one the key always made |
-| CY-SOUL-7.2 | positive | an old home and a robot that already selected another attachment | it is opened | the earlier selection stays |
-| CY-SOUL-7.3 | negative | an invalid key file | the home is opened | no key is created and the file is untouched |
-
-## CY-SOUL-8 · the declaration
-
-placeholder. the soul as a file — which model [[cy/specs/soma|soma]] loads, which dialects it speaks, what it may do unasked, what it must always refuse — read by ward on every act. in the first release the policy is one fixed local grant, `cyb/local-ui-grant/1`, held by every attachment the owner creates.
+[[cy/specs/ward|ward]] decides what an attachment may do · [[cy/specs/vault|vault]] keeps its key

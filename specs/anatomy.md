@@ -15,38 +15,38 @@ cy is the agent of the line: a command goes in, text comes out, over ssh as in a
 
 | organ | is | first release |
 |---|---|---|
-| [[cy/specs/com\|com]] | the one input: the verbs and the door to the stack | contract and code |
-| [[cy/specs/voice\|voice]] | forms the neuron's signal and publishes it | contract and code |
-| [[cy/specs/sense\|sense]] | networks, signed delivery, mirrored history, peers, notices | contract and code |
-| [[cy/specs/sigma\|sigma]] | balance, payment, settlement, referral, private notes | contract and code |
-| [[cy/specs/memory\|memory]] | one durable graph of every neuron | contract and code |
-| [[cy/specs/log\|log]] | the past: every act, read from memory | contract; a read of memory and ward |
-| [[cy/specs/plan\|plan]] | the future: standing orders and schedules | contract; the schedules of soma |
-| [[cy/specs/now\|now]] | the file the agent stands on: the default subject, the model's window | page; the application tracks a current particle |
-| [[cy/specs/name\|name]] | who: the name, resolved through the graph | page; the name of the soul record |
+| [[cy/specs/com\|com]] | the one input and the door to the other tools | in 0.1 |
+| [[cy/specs/voice\|voice]] | turns links into a signed signal of the neuron | in 0.1 |
+| [[cy/specs/sense\|sense]] | delivery of acts to a node, mirrored histories | in 0.1 as library; the commands are [[cy/roadmap/wire\|wire]] |
+| [[cy/specs/sigma\|sigma]] | balance, payment, private notes | in 0.1; rewards are [[cy/roadmap/sigma\|roadmap]] |
+| [[cy/specs/memory\|memory]] | the book: one durable graph of every neuron | in 0.1 |
+| [[cy/specs/log\|log]] | the past: every act, read from memory | in 0.1 |
+| [[cy/specs/plan\|plan]] | the future: standing orders and schedules | in 0.1, as soma schedules |
+| [[cy/roadmap/now\|now]] | the file the agent stands on: the default subject, the model's window | [[cy/roadmap/now\|roadmap]] |
+| [[cy/roadmap/name\|name]] | who: the name, resolved through the graph | roadmap; in 0.1 the name of the soul record |
 
 ## behind — what thinks
 
 | organ | is | first release |
 |---|---|---|
-| [[cy/specs/soma\|soma]] | the mind: durable tasks of a model with tools over the book | contract and code |
+| [[cy/specs/soma\|soma]] | the mind: durable tasks of a local model with tools | in 0.1 |
 | glia | the model runtime soma calls | its own repository, [[glia]] |
 | seer | the proposer of the next link worth making | its own repository; runs in the cyb application |
-| [[cy/specs/soul\|soul]] | who the robot is: name, attached neurons, selection, policy | contract and code; the declaration as a file is open |
-| [[cy/specs/ward\|ward]] | the authority of every act | contract and code |
+| [[cy/specs/soul\|soul]] | the robot's record: name, attachments, selection | in 0.1 |
+| [[cy/specs/ward\|ward]] | the authority of every act | in 0.1 |
 
 ## behind — what it knows
 
 | organ | is | first release |
 |---|---|---|
-| [[cy/specs/state\|state]] | verified sight of other networks: every answer a value and a tier | doctrine |
+| [[cy/roadmap/state\|state]] | verified sight of other networks: every answer a value and a tier | roadmap |
 
 ## behind — what it holds
 
 | organ | is | first release |
 |---|---|---|
-| [[cy/specs/vault\|vault]] | keys and the sealed vault of each neuron | contract and code |
-| [[cy/specs/body\|body]] | the physical computer the agent runs on: silicon, sensors, energy, mining | page; its telemetry and miners run in the cyb application |
+| [[cy/specs/vault\|vault]] | key files and the sealed vault of each neuron | in 0.1 |
+| [[cy/roadmap/body\|body]] | the physical computer the agent runs on: silicon, sensors, energy, mining | roadmap; its telemetry and miners run in the cyb application |
 
 ## banned words
 
