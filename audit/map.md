@@ -7,7 +7,7 @@ date: 2026-12-21
 ---
 # the map — cases of cy 0.1 to code and tests
 
-one row per case of `specs/`. code and test are paths in cyb at `salvage/20260916-neuron-cell-p13` (commit `bd9421ca`), where the September code sits until it moves into `cy/rs`; `—` is a test still to write. proof is a receipt in this folder at a commit of cy; there is none yet, so every row is `open`. the vector `tests/vault/` is to be taken from the cyb test that holds the historical phrase and ciphertext.
+one row per case of `specs/`. code and test are paths in cyb at `salvage/20260916-neuron-cell-p13` (commit `bd9421ca`), where the September code sits until it moves into `cy/rs`; `—` is a test still to write. proof is a receipt in this folder at a commit of cy; there is none yet, so every row is `open`. the vector `tests/vault/` is to be taken from the cyb test that holds the historical phrase and ciphertext. the branch is published at `cyberia-to/cyb` and its head is that commit; on 2026-12-21 every test named below was checked to exist there, from a clone of cyb and not from this repository, which holds no code and can prove nothing of its own until the first receipt.
 
 | requirement | code | test | proof | state |
 |---|---|---|---|---|
@@ -140,4 +140,4 @@ one row per case of `specs/`. code and test are paths in cyb at `salvage/2026091
 | CY-SENSE-4.2 | `core/src/native_mirror.rs` | `core/tests/native_mirror.rs malformed_tail_is_rejected_before_any_prefix_and_networks_have_independent_cursors` | — | open |
 | CY-SENSE-4.3 | `core/src/native_mirror.rs` | `core/tests/native_mirror.rs full_history_preserves_signal_proof_and_payment_without_executing_host_credit` | — | open |
 
-128 rows; 78 name a test that exists, the rest are tests to write. counted from the table above on 2026-12-21.
+128 rows; 74 name a test that exists, 4 more point at a test in soma or on cyb master, the rest are tests to write. counted from the table above on 2026-12-21.
