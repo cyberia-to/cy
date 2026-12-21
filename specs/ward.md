@@ -1,150 +1,109 @@
 ---
-tags: cy, core, security, permissions
-alias: ward, the ward, permissions, capabilities, caps, cyb permissions, cyb-ward
-crystal-type: pattern
+title: ward
+tags: cy, spec, core, security, permissions
+alias: ward, the ward, permissions, capabilities, caps, cyb permissions, cyb-ward, authority, cy ward
+crystal-type: spec
 crystal-domain: cyber
+status: draft
+date: 2026-12-21
 ---
-
 # ward
 
-the permission system of the robot. the authority boundary between code that *wants* to act and the [[robot]] that *decides* whether it may.
-
-[[cyb]] runs many runtimes — [[Nox]] and the languages that compile to it (including [[Inf]] queries and [[Trident]]), [[rune]], [[glia]] (model inference), [[wysm]] (WASM). they execute different things, but they share one rule for touching the world: every **act** — drawing to a surface, reading the graph, writing a [[cyberlink]], invoking another runtime, calling out — passes through the ward. the ward holds the [[neuron]]'s policy, checks each request against the **caps** granted to that code, and performs it or refuses. it is the one place permission lives, and the one place it is enforced, **for every runtime**.
-
----
+ward decides whether an exact act may happen now, by an attached [[neuron]], under the current policy of the [[cy/specs/soul|soul]]. a runtime evaluates and asks; the host acts; ward is where the host checks. it is the one place permission lives, for every runtime of the robot.
 
 ## the principle
 
-> **a runtime evaluates. it cannot touch the world directly — it can only *ask*. when it needs an *act*, it requests one through the ward, carrying the *caps* it was granted. cyb — through the ward — *defines* the acts, *checks* permission, *performs* them, and *prompts* the [[neuron]]. no runtime acts on its own.**
+a runtime cannot touch the world. [[nox]], [[rune]], [[inf]], [[glia]] through [[cy/specs/soma|soma]] and [[wysm]] evaluate; when one needs the world it requests an act. the host binds the act to a subject, a network, a binding revision, a policy, a grant and exact arguments, and keeps the live authority handle itself. what a program can see — its `~caps` slot, a model's tool list, a manifest — describes rights; it is not them. editing a noun, replaying a checkpoint or returning a fabricated tool result cannot enlarge authority.
 
-this split is the whole design, and it holds for *every* runtime, not one. a runtime is a way to evaluate — it should not know what "write to the graph" means, nor what your policy allows. it evaluates, and when it needs the world it *asks*. cyb owns the verbs, the policy, and the answer. the ward is where cyb's half lives.
+ward checks at the point that can still prevent the act, and checks the current state, not a remembered one. a past signature or receipt keeps explaining history after revocation; a new act needs a current grant.
 
-*(an **act** is an `effect` in programming-language terms, and the ward is an effect handler — but it is named for what it is to the [[neuron]]: a consequential thing done in the world that needs permission, not "non-pure computation".)*
+| runtime | evaluates | its boundary |
+|---|---|---|
+| nox, rune | structural computation and its continuations | the act context bound by the host, whatever the subject slot holds |
+| inf | graph queries | the granted read scope |
+| glia through soma | model inference | the captured model and context, and the task's tool list |
+| wysm | WebAssembly modules | only the imports a supported sandbox host admits |
+| native host code | console, files, devices | the process itself; trusted, with scoped grants on top |
 
-the payoff: each runtime stays a clean, reusable substrate, and cyb owns security end to end — one place to add acts, change policy, revoke grants, and evolve the prompt UX, governing [[rune]], [[wysm]], [[glia]], and [[Nox]] alike.
+an in-process native adapter has the operating system rights of its process; untrusted native code needs process confinement. a console grant never becomes a task's tool grant.
 
-> the ward is to *acts* what [[prysm]] is to *rendering*: a single runtime-blind boundary that many runtimes feed. prysm renders any runtime's chunks; the ward authorizes any runtime's acts.
+## the acts
 
----
+| act | performs | owner of the adapter |
+|---|---|---|
+| `native/signal` | publish a signal of the neuron | [[cy/specs/chroma/voice\|voice]] |
+| `native/pay` | pay from the neuron | [[cy/specs/chroma/sigma\|sigma]] |
+| `vault/access` | open the neuron's sealed vault or notes | [[cy/specs/vault\|vault]] |
+| `shell/eval` | run one line in the robot's shell | the host (in cyb, nushell and rune) |
+| host tool | a tool a task of soma calls | [[cy/specs/soma\|soma]] |
 
-## the runtimes
+granting an act cannot create a missing adapter or verifier. a new act is a new adapter with its arguments, results, bounds and reconciliation stated on its owner's page.
 
-every runtime cyb mounts is handed an **authority context** (the caps it was granted) and routes its world-touching through the ward. what differs is only *how each carries its caps* — the ward interface is identical.
+## CY-WARD-1 · admission freezes the act
 
-| runtime | executes | carries caps as | typical acts |
-|---------|----------|-----------------|--------------|
-| [[Nox]] | the structural tree-reduction substrate (all langs compile here) | `~caps` subject slot (axis 30) | `look` / `call` → any act |
-| [[rune]] | [[Rs]]-on-Nox, dynamic, the authoring layer | `~caps` subject slot | `emit`, `query`, `link`, `host` |
-| [[Inf]] | [[Datalog]] queries over the graph ([[inf]] engine) | the readable graph scope | `query`, `subscribe` |
-| [[glia]] | model / LLM inference — the avatar's cognition | the session's tool allowlist | `emit`, `query`, `link`, `host` (tools) |
-| [[wysm]] | sandboxed WASM modules | the provided host-import set | whatever imports the ward supplies |
+an act is first admitted under the caller's request key. admission records the subject, network, binding revision, policy, grant (H of attachment, revision, policy, evidence), kind and exact payload. retrying the same request returns the original admission; the same request with any changed input is a conflict.
 
-[[wysm]] and [[glia]] deserve note. WASM is *already* capability-shaped: a module has no ambient authority and can only call the host functions it was given. the ward is precisely the supplier of those gated imports — capability security falls out of the import boundary. and [[glia]] is where it matters most: an inference's acts are the tools and actions a model may invoke, so the ward bounds what the avatar's mind is permitted to *do* — capability-gated cognition, the backbone of [[AI alignment|alignment]] in cyb.
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-WARD-1.1 | positive | an admitted act | it is admitted again with the same input | the original admission comes back |
+| CY-WARD-1.2 | negative | an admitted act | the same request arrives with another payload | it is refused |
 
-invoking one runtime from another (rune calling a WASM module, [[soma]] running an inference) is itself a warded act — see `host` / `run` below. the ward mediates both world-acts and cross-runtime calls.
+## CY-WARD-2 · dispatch checks the current grant, once
 
----
+dispatch runs under one lock shared by every handle on the database. it re-reads the admission, requires the current binding context to equal the admitted one, requires the key to match the stored locator and subject, signs H(`["cyb/robot-action/1", action]`), verifies the signature, publishes a one-use dispatch claim, and only then performs. two equal requests never both perform.
 
-## why a permission system at all
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-WARD-2.1 | positive | two threads dispatch the same admitted act | they race | exactly one performs it |
+| CY-WARD-2.2 | negative | revocation and dispatch race | they run | dispatch either completes before the revocation or is refused after it |
+| CY-WARD-2.3 | negative | a key from the wrong custody | dispatch is called | it is refused before any effect |
 
-most runtimes here are **pure by default**: their core evaluation (arithmetic, structure, reduction) can affect nothing — there is no way to reach outside the evaluation. the *only* ways to touch the world are a small, fixed set of **acts**:
+## CY-WARD-3 · unknown is a state, not a failure
 
-| act | what it does | backed by |
-|-----|--------------|-----------|
-| `emit`      | render [[prysm]] chunks to a surface     | the runtime→[[prysm]] binding |
-| `query`     | read the [[cybergraph]] (one-shot)        | [[Inf]] / scry |
-| `subscribe` | stream graph events                       | graph subscription |
-| `link`      | **write** a cyberlink to the graph        | [[cybergraph]] `link` |
-| `seal`      | finalize an intent with a proof           | [[cybergraph]] `seal` |
-| `host` / `run` | invoke another runtime — WASM, GPU, inference, nox formula | [[wysm]] / [[glia]] / [[Nox]] |
+a claim is durable before the act is performed. if the process dies after the claim, the act is unknown on reopen; it is never performed again by recovery. an unknown act is resolved only by a correlated observation: the exact bytes found in the book, or a receipt from the destination.
 
-because pure evaluation cannot reach the world, gating *just these acts* gates everything, in any runtime. there is no ambient authority to leak. that is the backbone of the model, not a policy choice.
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-WARD-3.1 | negative | a crash after the claim | the robot reopens and recovers | the act is reported unknown and is not performed again |
+| CY-WARD-3.2 | positive | an unknown signal whose bytes reached the book | reconciliation runs | the act resolves to success with the original signal |
 
----
+## CY-WARD-4 · revocation stops the future, keeps the past
 
-## caps
+a suspended, detached or revoked binding cannot dispatch, even an act it admitted earlier. what it already did keeps its author, and a historical result can still be read and resolved. a newer revision does not inherit permission for an act admitted under an older one.
 
-a **cap** (capability) is the unforgeable right to perform one act, optionally narrowed by a constraint. it is just a value:
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-WARD-4.1 | negative | an act admitted, then the binding revoked | dispatch is called | it is refused |
+| CY-WARD-4.2 | positive | a delivered act, then the binding revoked | its receipt is looked up | the historical success is found |
 
-```
-[emit  surface-id]     may draw, only to this surface
-[link  namespace]      may write, only under this namespace
-[run   module-hash]    may invoke, only this runtime/module
-[query scope]          may read, only this graph slice
-```
+## CY-WARD-5 · the authority of a running program
 
-how a runtime *holds* its caps varies — [[Nox]] and [[rune]] keep them in the **`~caps`** subject slot (axis 30); [[wysm]] holds them as its import set; [[glia]] as a session tool allowlist; [[Inf]] as a readable scope. but in all cases: the runtime can *read* its authority, it cannot *fabricate* a cap it was not given, and caps **only attenuate** — a runtime can hand a *subset* to work it delegates (a sub-gate, a sub-module, a sub-agent), never a superset. you can narrow authority but never widen it. this is the object-capability guarantee, uniform across runtimes.
+a program or a task runs under a runtime authority captured from one attachment: its policy (epoch, allowed acts, allowed progs), its device and its key. every action of the engine is checked against the live record: the binding attached and in control, the same key and locator, the device listed, neuron, network, policy and epoch unchanged, the act and the prog allowed. the check and the commit happen under the same lock. after restart or a change of the attachment, a captured authority is stale and refused; changing the UI selection does not change it.
 
----
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-WARD-5.1 | positive | a program running under its authority | another neuron is selected | the program keeps running as its own neuron |
+| CY-WARD-5.2 | negative | a device not listed on the attachment | the engine is asked to act | the act is denied |
+| CY-WARD-5.3 | negative | the binding revoked | the program's next effect is attempted | it is denied before the physical effect |
 
-## the ward — one chokepoint
+## CY-WARD-6 · a key is not a grant
 
-a runtime does not perform acts; it **yields** them — packaging a request and handing control to the host. the ward is the host side, and it is runtime-blind:
+holding a key handle authorizes nothing. a key is used only inside a dispatch or a private access that ward admitted, and it never enters a checkpoint, a receipt or a payload. opening the raw database or constructing a new authority object is not a capability given to programs.
 
-```
-runtime (any)                             ward (cyb)
-  needs to touch the world
-  reads its granted caps
-  yield { act, args, caps } ──────────►   ward.perform(act, args, caps)
-                                             ├ cap for `act` present in caps?
-                                             ├ constraint satisfied?
-                                             ├ yes → do it  +  record
-                                             └ no  → deny   (→ maybe prompt → grant → retry)
-  resume(k, result) ◄──────────────────    result  |  denied
-```
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-WARD-6.1 | negative | a program holding a valid key handle | it publishes without an admitted act | nothing is published |
 
-`ward.perform(act, args, caps) -> Result<Value, Denied>` is the single enforcement point for the whole robot. every world-touching act from every runtime routes through it, and returns its **result** or a **denied**. pure evaluation never reaches it. this is what makes the trust surface auditable: it is exactly *{acts} × {granted caps}* and nothing else, regardless of which runtime asked.
+## CY-WARD-7 · a shell line is a trusted local launch
 
----
+a line evaluated by the robot's shell is admitted as `shell/eval` with its exact bytes and captured attachment before the interpreter starts. its result is `cyb/shell-result/1`: whole frames up to 256 KiB, the total observed, and what was omitted. the result is not a signal of a new author. revocation prevents a new launch and cannot erase an observed result; a lost result stays unknown and is not retried.
 
-## grants — where caps come from
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-WARD-7.1 | positive | an admitted line | it runs | its result is recorded with the line |
+| CY-WARD-7.2 | negative | a line admitted, another line launched under its claim | the launch is attempted | it is refused |
+| CY-WARD-7.3 | positive | output over 256 KiB | it is recorded | the record is truncated and says so |
 
-the **[[soul]]** grants caps. when cyb mounts an [[entrypoint|scripting]] — a [[rune]] gate, a [[wysm]] module, a [[glia]] session — the ward fills its authority context from the soul's **policy**: cyberlinks declaring "code of kind X from source Y gets caps Z". the default is **deny**:
+## CY-WARD-8 · asking the neuron, manifests, proofs
 
-- **your own code** (terminal, your cells, [[soma]]'s loops) — broad caps, but still expressed *as* caps, so a compromised loop or model is bounded and every act is recorded for audit.
-- **foreign code** (a stranger's resolver, an imported module, a remote model) — `{emit}` only by default. it can draw; it cannot read your graph, write a link, or invoke another runtime.
-
-anything beyond a piece of code's default triggers a **prompt** — like mobile app permissions:
-
-> `master.moon` wants to **write to your graph** (`link @master/*`). allow · deny · always
-
-a grant is itself a cyberlink on your soul: auditable, revocable, and it syncs across your [[bodies|body]]. *(the prompt buttons are a [[prysm]] surface — specified later; the policy and enforcement below do not depend on them.)*
-
----
-
-## static guarantees
-
-because acts appear **only** at the runtime's act boundary, the ward can inventory what a piece of code *could* do before running it — scan a lowered [[Nox]] formula for act tags, or a WASM module for its imports, and you know its full reach. code may also declare a **manifest** of the caps it needs; the ward diffs requested against granted and prompts for the gap. this is a real bound, not a promise: the code cannot reach an act that is not in its formula / import list.
-
----
-
-## provable confinement
-
-for runtimes that produce a [[Nox]] trace ([[Nox]], [[rune]], [[Inf]], [[Trident]]), the granted caps are *in* the trace and the ward's check is deterministic over it — so "this computation ran using only the caps it was granted" is a **[[zheng]] proof**, not a trust assumption. capability-safe *and* verifiable. for opaque runtimes ([[wysm]], [[glia]]) confinement is enforced at the import / tool boundary rather than proven in-trace — the genuine trust frontier, and exactly where the ward concentrates its prompts and audit.
-
----
-
-## the boundary — runtime vs cyb
-
-| concern | lives in | why |
-|---------|----------|-----|
-| evaluate, yield acts, carry & attenuate caps | **each runtime** ([[Nox]]/[[rune]]/[[wysm]]/[[glia]]/[[Inf]]) | generic ocap plumbing — no policy, reusable |
-| act vocabulary + implementations | **ward** (cyb) | cyb owns the verbs (`emit`→[[prysm]], `link`→[[cybergraph]], …) |
-| capability type, encoding, policy, grants | **ward** (cyb) | the [[soul]]'s authority, not the runtime's |
-| enforcement (`perform`), audit, prompt, manifest, scan | **ward** (cyb) | one chokepoint, one owner, all runtimes |
-
-a runtime's *entire* contribution to security is: carry an opaque token, include it when asking, allow narrowing. for [[rune]]/[[Nox]] the only change the ward requires is generalizing the act yield to carry `(act, args, caps)`; for [[wysm]] it is providing gated imports; for [[glia]] a tool allowlist. everything else is cyb.
-
----
-
-## status
-
-- **principle + design** — settled (this document), runtime-agnostic.
-- **`emit` act** — the [[rune]]↔[[prysm]] binding ships and renders in the [[terminal|scripting]] world; today it runs **ungated** (your terminal = full trust).
-- **the ward** — not yet built. staging:
-  1. introduce `ward.perform` in cyb with a single `emit` act; route the terminal's [[rune]] chunks through it (grant-all). establishes the seam.
-  2. runtimes yield acts with caps; the ward checks `emit`; seed caps from a stub policy.
-  3. add `query` / `link` / `seal` / `host`; soul-derived policy; the prompt surface. bring [[wysm]] (gated imports) and [[glia]] (tool allowlists) under the same `perform`.
-  4. manifest + static scan + [[zheng]] proof hook.
-
-see [[scripting]] for how [[rune]] code is mounted and what the subject holds, [[languages]] for the full runtime/language landscape, [[rune]] / [[wysm]] / [[glia]] / [[Inf]] for the individual runtimes, [[prysm]] for the `emit` target, [[soul]] for the grant authority, [[zheng]] for the confinement proof.
+placeholder. the prompt that asks the neuron for a missing right and binds the answer to the exact pending request; the manifest of rights a program requests and the scan that diffs it against the grant; the proof that a computation used only the rights it was granted. none is in the first release; a pending act without a grant stays undispatched.
