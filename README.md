@@ -31,7 +31,7 @@ the contract of each is a page of [`specs/`](specs/README.md), named by the [ana
 |---|---|
 | `specs/` | the contract: one page per organ of the anatomy, all on one level |
 | `tests/` | vectors every implementation passes: the old graph log, vault ciphertext, a signed action |
-| `rs/` | cy in Rust: one crate, its components as folders — chroma, soul, ward, vault, soma |
+| `rs/` | cy in Rust: one crate, its organs as folders — com, voice, sense, sigma, memory, soul, ward, vault, soma |
 | `cli/` | the `cy` command, depending on `../rs` |
 | `projects/` | the projects of cy |
 | `audit/` | the map of clauses to code and tests, and receipts |

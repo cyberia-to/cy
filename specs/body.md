@@ -10,7 +10,7 @@ status: draft
 
 the body is the physical computer the agent runs on: its silicon, sensors and energy, the work it can do — proving and mining — and what that work earns. a phone, a laptop, a server: the same agent in a different body. body is an unseen organ of cy, and it is there whether the agent is reached through a terminal or through [[cyb]].
 
-the body's abilities are progs of its [[neuron]]; [[radio]] is its antennas. its readings are rows of [[cy/specs/sigma|sigma]], its standing mining order a seed of [[cy/specs/time|plan]], and what its miners find is authored through [[cy/specs/voice|voice]] under the selected neuron.
+the body's abilities are progs of its [[neuron]]; [[radio]] is its antennas. its readings are rows of [[cy/specs/sigma|sigma]], its standing mining order a seed of [[cy/specs/plan|plan]], and what its miners find is authored through [[cy/specs/voice|voice]] under the selected neuron.
 
 ## CY-BODY-1 · the body as an organ of cy
 

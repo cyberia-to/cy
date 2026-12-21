@@ -84,10 +84,6 @@ one row per case of `specs/`. code and test are paths in cyb at `salvage/2026091
 | CY-SOMA-8.1 | `shell/src/worlds/soma_bridge/host.rs` | — | — | open |
 | CY-SOMA-8.2 | `shell/src/worlds/soma_bridge/host.rs` | — | — | open |
 | CY-SOMA-9.1 | `shell/src/worlds/soma_bridge/host.rs` | — | — | open |
-| CY-CHROMA-1.1 | `core/src/chroma.rs` | `core/src/chroma.rs every_chroma_has_unique_particle, every_chroma_has_unique_grid_pos` | — | open |
-| CY-CHROMA-1.2 | — | — (from_painter_name is on cyb docs/anatomy-chroma) | — | open |
-| CY-CHROMA-2.1 | `core/src/intent.rs` | `core/src/intent.rs builtin_intents_are_unique` | — | open |
-| CY-CHROMA-2.2 | `core/src/intent.rs` | `core/src/intent.rs custom_intent_matches_builtin_naming` | — | open |
 | CY-COM-1.1 | `cli/src/main.rs` | `cli/tests/registry.rs empty_repl_can_manage_attachments_without_an_ambient_identity` | — | open |
 | CY-COM-1.2 | `shell/src/worlds/com/mod.rs` | `shell/src/worlds/com/host_tests.rs submitted_without_identity_cannot_borrow_a_later_selection` | — | open |
 | CY-COM-2.1 | `cli/src/main.rs` | `cli/tests/tool_dispatch.rs help_and_registry_distinguish_runtime_from_robot_attachments_without_custody` | — | open |
@@ -166,7 +162,6 @@ one row per case of `specs/`. code and test are paths in cyb at `salvage/2026091
 | CY-PLAN-1.2 | — | — | — | open |
 | CY-NOW-1 | — | placeholder | — | placeholder |
 | CY-NAME-1 | — | placeholder | — | placeholder |
-| CY-TIME-1 | — | placeholder | — | placeholder |
 | CY-BODY-1 | — | placeholder | — | placeholder |
 
-157 rows; 107 name a test that exists, the rest are cases to write. counted from the table above on 2026-12-21.
+152 rows; 104 name a test that exists, the rest are cases to write. counted from the table above on 2026-12-21.
