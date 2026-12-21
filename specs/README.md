@@ -25,6 +25,10 @@ the contract of the agent, one page per component of the [[cy/specs/anatomy|anat
 | [sigma](chroma/sigma.md) | the sum: payment, settlement, referral, private notes | draft |
 | [sense](chroma/sense.md) | networks, signed delivery, mirrored history, peers | draft |
 | [voice](chroma/voice.md) | forming and publishing a signal | draft |
-| [now](chroma/now.md) · [name](chroma/name.md) · [time](chroma/time.md) · [log](chroma/log.md) · [plan](chroma/plan.md) | the other slots | pages; log and plan have cases |
+| [now](chroma/now.md) | the slot where: the file the agent stands on, the hinge of the rest | placeholder |
+| [name](chroma/name.md) | the slot who: the name, resolved through the graph | placeholder |
+| [time](chroma/time.md) | the slot when: log ← now → plan in one view | placeholder |
+| [log](chroma/log.md) | the past half of time: the history of every act, read from the book | draft |
+| [plan](chroma/plan.md) | the future half of time: standing orders, the schedules of soma | draft |
 
 the clauses of the first release came from the neuron/cell convergence specified and tested in [[cyb]] in September 2026 (branch `salvage/20260916-neuron-cell-p13` of cyb; the closure audit is `soft3/audit/neuron-cell/implementation.md` on soft3's `docs/vault-spell`). the execution of progs is [[neuron/specs/README|neuron]]'s contract; the ladder, the parts registry and the vocabulary are [[soft3]]'s.
