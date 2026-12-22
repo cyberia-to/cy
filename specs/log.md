@@ -22,7 +22,7 @@ status: draft
 
 | command | needs | prints |
 |---|---|---|
-| `log [NEURON]` | — | `height network neuron step signal from to token amount valence`: one row per cyberlink; `signal` is the hash `link` printed, of NEURON or of every neuron; signals in the order the book committed them, links in their order in the signal |
+| `log [NEURON]` | — | `height network neuron step signal from to token amount valence`: one row per cyberlink, of NEURON or of every neuron; `signal` is the hash `link` printed; signals in the order the book committed them, links in their order in the signal |
 
 a signal with no links prints one row with `from to token amount valence` empty. an unsealed signal is such a row with `network` and `step` empty too, `height` its inception and `signal` the key its declaration returned.
 
