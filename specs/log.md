@@ -8,23 +8,23 @@ status: draft
 ---
 # log — the past
 
-the log is the book itself. a [[cybergraph]] holds no state of its own: its state is a fold of an append-only stream of frames (see [[bbg/specs/storage|storage]]), and that stream is what [[cy/specs/memory|memory]] keeps. `cy log` reads the stream; it never writes a second file and never shows anything the stream does not hold. the outcomes of acts done with authority are `neuron actions` of [[cy/specs/ward|ward]].
+`cy log` reads the history of the book; it writes nothing.
 
-## terms
-
-- frame — one entry of the stream: a signal, an intent, or a finalize marker; the codec is [[foculus]]'s envelope frame, the same one [[radio]] carries.
-- signal — what a neuron commits in one step (see [[cybergraph/specs/signal|signal]]): its neuron, its destination network, its step and prev, its cyberlinks, and its token moves — the tokens it spends into links and the reward it mints. a payment is a signal with moves and no links.
-- chain — the signals of one neuron in step order, each naming the hash of the one before as prev (see [[cybergraph/specs/order|order]]). within a neuron the chain is the order; there is no other.
-- height — the block a frame landed in; a finalize frame closes one block and opens the next. across neurons the height is the only order: two signals of one height and two neurons are concurrent, neither before the other.
-- intent — a signal declared before it exists: its neuron, its inception height and its scope (see [[cybergraph/specs/intent|intent]]). it ends sealed, when the signal that fulfils it lands, or abandoned; an abandoned intent stays in the log at its inception height.
-- network — the network a signal is for; a neuron's own signals default to its private network. one book holds the signals of several networks, each signal naming its own.
+- [[neuron/specs/history|history]] — who owns the history and which orderings stay apart
+- [[bbg/specs/storage|storage]] — state is a fold of the signal log
+- [[cybergraph/specs/cli|cybergraph cli]] — the log's frames: signal, intent, finalize
+- [[tade]] — the frame
+- [[cybergraph/specs/signal|signal]] · [[cybergraph/specs/intent|intent]] · [[cybergraph/specs/network|network]] · [[cybergraph/specs/box|box]]
+- [[cybergraph/specs/order|order]] — the signal chain: step, prev, equivocation
+- [[finality]] — the height
+- [[cy/specs/memory|memory]] — where the book lives; [[cy/specs/ward|ward]] — outcomes of acts
 
 ## commands
 
 | command | needs | prints |
 |---|---|---|
 | `log` | — | `height frame neuron step network links moves`: one row per signal or intent frame, in stream order; `frame` is `signal` or `intent`; an intent row has `step` empty and `links` and `moves` 0 |
-| `log NEURON` | NEURON in the book | `step signal prev height network links moves`: that neuron's chain from step 0, each row's `prev` equal to the `signal` of the row above; step 0 has `prev` empty |
+| `log NEURON` | NEURON in the book | `step signal prev height network links moves`: that neuron's signal chain from step 0, each row's `prev` equal to the `signal` of the row above; step 0 has `prev` empty |
 | `log intents` | — | `height neuron scope state`: every intent, `state` one of `declared`, `sealed`, `abandoned` |
 
 its other half is [[cy/specs/plan|plan]]; the one view of both is [[cyb/parts/time|time]] in [[cyb]].
@@ -38,7 +38,7 @@ its other half is [[cy/specs/plan|plan]]; the one view of both is [[cyb/parts/ti
 | CY-LOG-1.3 | positive | alice's first `link cat dog` | `cy log` | one row: the height, `signal`, the neuron of `cy id`, step 0, alice's private network, links 1 |
 | CY-LOG-1.4 | positive | the book after `cy pull` of bob's snapshot | `cy log` | bob's signals appear in the order they stand in the stream, each with its own height and network |
 
-## CY-LOG-2 · within a neuron the chain is the order
+## CY-LOG-2 · within a neuron the signal chain is the order
 
 | case | kind | given | when | then |
 |---|---|---|---|---|

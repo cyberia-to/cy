@@ -7,7 +7,7 @@ crystal-domain: cyber
 ---
 # cy specifications
 
-the contract of cy, one page per organ of the [[cy/specs/anatomy|anatomy]]. each page has the same parts: terms, its commands with what they need and print, the files of the home it owns, its formats and bounds, and its clauses with cases on concrete inputs and outputs. what is common to every command — invocation, output, exit status, environment — is [com](com.md). which cases are built, and which test closes each, is [`audit/map.md`](../audit/map.md).
+the contract of cy, one page per organ of the [[cy/specs/anatomy|anatomy]]. each page has the same parts: links to the pages that define its terms — a term defined elsewhere is linked, never restated — its commands with what they need and print, the files of the home it owns, its formats and bounds, and its clauses with cases on concrete inputs and outputs. what is common to every command — invocation, output, exit status, environment — is [com](com.md). which cases are built, and which test closes each, is [`audit/map.md`](../audit/map.md).
 
 | page | what | commands |
 |---|---|---|
