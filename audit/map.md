@@ -234,4 +234,4 @@ one row per case of `specs/`. code and test are paths in cyb at `salvage/2026091
 | CY-SENSE-7.3 | — | — | — | open |
 | CY-SENSE-8.1 | `shell/src/worlds/sigma/chain.rs` | — | — | open |
 
-222 rows; 80 name a test that exists, 6 more point at a test in soma or on cyb master, the rest are tests to write. counted from the table above on 2026-12-22. code marked `cyb master` is on cyb's default branch, not on the salvage branch. where the specs differ from the September code: [september](september.md).
+222 rows; 81 name a test on the salvage branch, 6 more point at a test in soma or on cyb master, and the remaining 135 are tests to write. counted from the table above on 2026-12-22. code marked `cyb master` is on cyb's default branch, not on the salvage branch. where the specs differ from the September code: [september](september.md).

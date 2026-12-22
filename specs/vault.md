@@ -43,7 +43,7 @@ the key files are made by `neuron create` and read by `neuron attach` of [[cy/sp
 | sealed entry | `CYBVLT1`: XChaCha20-Poly1305, a fresh random 24-byte nonce per encryption |
 | sealed vault | one per neuron, in the book; at most 4096 entries, 128-byte names and kinds, 64 KiB per value, 8 MiB in all |
 
-the vector `tests/vault/` holds a phrase, its neuron, its vault key (`ace064a3…`) and an old `vault.enc` with its entries.
+the vector `tests/vault/` arrives with the code of 0.1, taken from the cyb test that holds the historical phrase and ciphertext: a phrase, its neuron, its vault key (`ace064a3…`) and an old `vault.enc` with its entries.
 
 ## CY-VAULT-1 · a key file is created once and never replaced
 

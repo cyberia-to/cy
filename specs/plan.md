@@ -16,7 +16,7 @@ the plan is what the agent will do without being asked: schedules of [[cy/specs/
 |---|---|---|
 | `task schedule FILE` | a control attachment | the schedule id; FILE is a schedule of [[soma]]'s kernel in JSON, at most 8 MiB |
 | `task schedules` | — | a JSON array of schedules with their occurrences |
-| `task enable SCHEDULE OCCURRENCE true\| a control attachment |false` | the occurrence as JSON |
+| `task enable SCHEDULE OCCURRENCE true\|false` | a control attachment | the occurrence as JSON |
 | `task due [TIME]` | a control attachment | the tasks admitted for occurrences due at TIME, as JSON |
 
 cy has no daemon: occurrences are admitted when `cy task due [TIME]` runs — by hand, from cron or launchd — or while the [[cyb]] application is open. TIME is unix seconds, now by default.
