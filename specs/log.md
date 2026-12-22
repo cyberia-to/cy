@@ -8,12 +8,13 @@ status: draft
 ---
 # log — the past
 
-`cy log` prints the signals the book holds. it writes nothing.
+`cy log` prints the cyberlinks the book holds, each with the signal it came in. it writes nothing.
 
-- [[cybergraph/specs/signal|signal]] — the row: neuron, network, links, [[inception]], [[sealing]]
-- [[cybergraph/specs/intent|intent]] — a signal not yet sealed: signed, on record, no links
+- [[cybergraph/specs/cyberlink|cyberlink]] — the row: from, to, token, amount, valence
+- [[cybergraph/specs/signal|signal]] — what carries it: neuron, network, height
 - [[cybergraph/specs/order|order]] — step: the place of a signal in its neuron's chain
-- [[cybergraph/specs/network|network]] — where a signal is delivered
+- [[cybergraph/specs/intent|intent]] — a signal not yet sealed: signed, on record, no links yet
+- [[cybergraph/specs/query|query]] — the `cyberlinks` relation these rows are
 - [[neuron/specs/history|history]] — who owns the history; a gap is an error, never an empty answer
 - [[cy/specs/memory|memory]] — the book
 
@@ -21,28 +22,30 @@ status: draft
 
 | command | needs | prints |
 |---|---|---|
-| `log [NEURON]` | — | `inception sealing neuron step network links signal`: one row per signal, of NEURON or of every neuron, in the order the book committed them |
+| `log [NEURON]` | — | `height network neuron step from to token amount valence`: one row per cyberlink, of NEURON or of every neuron; signals in the order the book committed them, links in their order in the signal |
 
-an unsealed signal has `sealing`, `step` and `network` empty and `links` 0; its `signal` is the key its declaration returned.
+a signal with no links prints one row with `from to token amount valence` empty. an unsealed signal is such a row with `network` and `step` empty too, and `height` its inception.
 
 its other half is [[cy/specs/plan|plan]]; the one view of both is [[cyb/parts/time|time]] in [[cyb]].
 
-## CY-LOG-1 · one row per signal, in the order the book committed them
+## CY-LOG-1 · one row per cyberlink, with its signal
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-LOG-1.1 | positive | a new home at height 4; `cy link cat dog` printed `signal S` | `cy log` | one row: `4`, `4`, the neuron of `cy id`, `0`, that neuron's private network, `1`, `S` |
+| CY-LOG-1.1 | positive | a new home at height 4; `cy link cat dog` | `cy log` | one row: `4`, the neuron's private network, the neuron of `cy id`, `0`, `H(cat)`, `H(dog)`, the network's token, `1`, `0` |
 | CY-LOG-1.2 | positive | an empty home | `cy log` | the header row only; status 0 |
-| CY-LOG-1.3 | positive | alice ran `link a b`, `send B CYB 1`, `link b c`, which printed `S0`, `S1`, `S2` | `cy log` | three rows of alice, `step` 0, 1, 2, `signal` `S0`, `S1`, `S2` |
-| CY-LOG-1.4 | positive | the book holds 3 signals of alice and 2 of bob | `cy log BOB` | two rows, both bob's, `step` 0 then 1 |
-| CY-LOG-1.5 | positive | a neuron the book holds no signal of | `cy log NEURON` | the header row only; status 0 |
+| CY-LOG-1.3 | positive | alice ran `link a b`, then `link b c 5` | `cy log` | two rows of alice: step `0` with `H(a)`, `H(b)`, amount `1`; step `1` with `H(b)`, `H(c)`, amount `5` |
+| CY-LOG-1.4 | positive | a pulled signal of bob, step 2, with 3 links | `cy log` | three rows with bob and step `2`, in the order the links stand in the signal |
+| CY-LOG-1.5 | positive | the book holds links of alice and of bob | `cy log BOB` | bob's rows only, `step` ascending from 0 |
+| CY-LOG-1.6 | positive | a neuron the book holds no signal of | `cy log NEURON` | the header row only; status 0 |
+| CY-LOG-1.7 | positive | a signal of alice at step 1 with no links | `cy log` | one row: its height, network, alice, `1`, and five empty fields |
 
 ## CY-LOG-2 · an unsealed signal is in the log
 
 | case | kind | given | when | then |
 |---|---|---|---|---|
-| CY-LOG-2.1 | positive | alice declared an intent at height 7, key `K`, not sealed | `cy log` | a row: `7`, empty, alice, empty, empty, `0`, `K` |
-| CY-LOG-2.2 | positive | that intent sealed at height 9 by signal `S` of 2 links, alice's step 3 | `cy log` | one row for it: `7`, `9`, alice, `3`, its network, `2`, `S`; no row with `K` |
+| CY-LOG-2.1 | positive | alice declared an intent at height 7, not sealed | `cy log` | a row: `7`, empty, alice, and six empty fields |
+| CY-LOG-2.2 | positive | that intent sealed at height 9 by a signal of 2 links, alice's step 3 | `cy log` | two rows: `9`, its network, alice, `3`, one link each; the row of 2.1 is gone |
 | CY-LOG-2.3 | positive | that intent never sealed, the book now at height 900 | `cy log` | the row of 2.1, unchanged |
 
 ## CY-LOG-3 · a gap is an error

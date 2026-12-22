@@ -20,7 +20,7 @@ the contract of cy, one page per organ of the [[cy/specs/anatomy|anatomy]]. each
 | [sense](sense.md) | networks, delivery, mirroring, radio, notices, messages | `net`, `deliver`, `mirror`, `wire`, `sense`, `tell` |
 | [sigma](sigma.md) | balances, payments, rewards, referral, the sum, private notes | `balance`, `send`, `earn`, `rewards`, `refer`, `sum`, `token`, `notes` |
 | [memory](memory.md) | the book and its files | `query`, `axons`, `state`, `snapshot`, `pull`, `put`, `get` |
-| [log](log.md) | the signals the book holds, sealed and unsealed | `log [NEURON]` |
+| [log](log.md) | the cyberlinks the book holds, each with its signal | `log [NEURON]` |
 | [plan](plan.md) | schedules | `task schedule`, `schedules`, `enable`, `due` |
 | [soma](soma.md) | tasks of a local model | `task` |
 | [soul](soul.md) | the robot's record and declaration | `neuron`, `id`, `soul` |
