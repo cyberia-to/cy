@@ -85,6 +85,13 @@ one row per case of `specs/`. code and test are paths in cyb at `salvage/2026091
 | CY-LOG-1.2 | — | — | — | open |
 | CY-LOG-1.3 | — | — | — | open |
 | CY-LOG-1.4 | — | — | — | open |
+| CY-LOG-2.1 | — | — | — | open |
+| CY-LOG-2.2 | — | — | — | open |
+| CY-LOG-2.3 | — | — | — | open |
+| CY-LOG-2.4 | — | — | — | open |
+| CY-LOG-3.1 | — | — | — | open |
+| CY-LOG-3.2 | — | — | — | open |
+| CY-LOG-3.3 | — | — | — | open |
 | CY-SIGMA-1.1 | — | — | — | open |
 | CY-SIGMA-1.2 | — | — | — | open |
 | CY-SIGMA-1.3 | `core/src/money.rs` | `core/src/money.rs open_balance_requires_grade4` | — | open |
@@ -227,4 +234,4 @@ one row per case of `specs/`. code and test are paths in cyb at `salvage/2026091
 | CY-SENSE-7.3 | — | — | — | open |
 | CY-SENSE-8.1 | `shell/src/worlds/sigma/chain.rs` | — | — | open |
 
-215 rows; 80 name a test that exists, 6 more point at a test in soma or on cyb master, the rest are tests to write. counted from the table above on 2026-12-21. code marked `cyb master` is on cyb's default branch, not on the salvage branch. where the specs differ from the September code: [september](september.md).
+222 rows; 80 name a test that exists, 6 more point at a test in soma or on cyb master, the rest are tests to write. counted from the table above on 2026-12-22. code marked `cyb master` is on cyb's default branch, not on the salvage branch. where the specs differ from the September code: [september](september.md).
