@@ -7,14 +7,24 @@ crystal-domain: cyber
 ---
 # cy specifications
 
-| specification | scope |
-|---|---|
-| [agent](agent.md) | the contract of cy: what it is, the boundary, the minimum agent, the standard reflexes |
-| [anatomy](anatomy.md) | the sixteen organs, one row each: what it is and where it stands today |
-| [chroma](../chroma/README.md) | the shape of the agent — one component: the 3×3 grid of the eight organs that show; their pages and code live in `chroma/` |
+the contract of cy, one page per organ of the [[cy/specs/anatomy|anatomy]]. each page has the same parts: links to the pages that define its terms — a term defined elsewhere is linked, never restated — its commands with what they need and print, the files of the home it owns, its formats and bounds, and its clauses with cases on concrete inputs and outputs. what is common to every command — invocation, output, exit status, environment — is [com](com.md). which cases are built, and which test closes each, is [`audit/map.md`](../audit/map.md).
 
-one page per organ, named by the anatomy. the eight that show live in [`chroma/`](../chroma/README.md): now · voice · name · sense · sigma · memory · com · time (log, plan). the unseen stay here: [[cy/specs/soma|soma]] · [[cy/specs/soul|soul]] · [[cy/specs/ward|ward]] · [[cy/specs/vault|vault]] · [[cy/specs/state|state]] · [[cy/specs/body|body]]; glia and seer are their own repositories.
-
-soma, glia, seer and vault are unseen organs with repositories of their own; their pages here are the rows of the anatomy.
-
-this repository holds contracts. audits, benchmarks and release receipts go to `audit/` at the root, per the shared rule in `soft3/specs/README.md`. the ladder, the parts registry and the vocabulary live in [soft3](https://github.com/cyberia-to/soft3) and are not restated here.
+| page | what | commands |
+|---|---|---|
+| [agent](agent.md) | what cy is, the library, the reflexes, the boundary with cyb | `reflex` |
+| [anatomy](anatomy.md) | the organs and their commands | — |
+| [com](com.md) | the one input: invocation, output, exit status, environment, the door to the tools | `help`, `tools`, `install`, `cy TOOL` |
+| [now](now.md) | the particle the agent stands on | `now`, `near` |
+| [voice](voice.md) | a signal of the neuron | `link`, `bind` |
+| [name](name.md) | owned names | `name` |
+| [sense](sense.md) | networks, delivery, mirroring, radio, notices, messages | `net`, `deliver`, `mirror`, `wire`, `sense`, `tell` |
+| [sigma](sigma.md) | balances, payments, rewards, referral, the sum, private notes | `balance`, `send`, `earn`, `rewards`, `refer`, `sum`, `token`, `notes` |
+| [memory](memory.md) | the book and its files | `query`, `axons`, `state`, `snapshot`, `pull`, `put`, `get` |
+| [log](log.md) | the cyberlinks the book holds, each with its signal | `log [NEURON]` |
+| [plan](plan.md) | schedules | `task schedule`, `schedules`, `enable`, `due` |
+| [soma](soma.md) | tasks of a local model | `task` |
+| [soul](soul.md) | the robot's record and declaration | `neuron`, `id`, `soul` |
+| [ward](ward.md) | the authority and the outcome of every act | `neuron actions`, `result`, `pending`, `approve`, `deny` |
+| [state](state.md) | sight into other networks | `see` |
+| [vault](vault.md) | key files, the sealed vault, one-time codes | `vault`, `neuron private-status` |
+| [body](body.md) | the machine, the prover, the seer | `body`, `mine` |

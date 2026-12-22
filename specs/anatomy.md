@@ -1,50 +1,52 @@
 ---
 title: cy anatomy
-tags: cy, core
+tags: cy, spec, core
 alias: cy organs, agent anatomy, the agent's organs
 crystal-type: reference
 crystal-domain: cyber
+status: draft
+date: 2026-12-21
 ---
 # anatomy — the organs of the agent
 
-cy is one organism of sixteen organs in two kinds: **eight that show** — the slots of the [[cy/chroma/README|chroma]], the agent's 3×3 surface — and **eight that work unseen** behind them. every page in this repository names things by this table; a page that cannot be traced to an organ is legacy or belongs to [[cyb]], where the body's own organs remain (avatar, brain, vision and the painting doctrine).
+cy is the agent of the line: a command goes in, text comes out, over ssh as in a window. it has no layout; where an organ appears on a screen is the business of the interface that draws it. the 3×3 grid of [[cyb/parts/chroma|chroma]] is [[cyb]]'s, and so are avatar, brain, vision and the time view. every page of `specs/` and every module of the library is named by this table; which of its cases are built is [`audit/map.md`](../audit/map.md).
 
-## the chroma — what shows
+## what a command reaches
 
-| part | slot | is | today |
-|---|---|---|---|
-| **[[cy/chroma/now|now]]** | top-left · where | the context — the file the agent stands on, and the hinge of everything: what [[cy/chroma/com|com]] acts on by default, what [[cy/specs/soma|soma]] packs into the model's window, where casts attach, where [[cy/chroma/memory|memory]] stands, the centre [[cy/chroma/time|time]] pivots on | partial — the app tracks a current particle; the organ with its many functions is to build |
-| **[[cy/chroma/voice|voice]]** | top-centre · says | what the agent answers: forms a signal and hands it to [[cy/chroma/sense|sense]] to send; not sound | to grow |
-| **[[cy/chroma/name|name]]** | top-right · who | the resolver — the agent's name resolves through the graph, owned like a token, not set in a config | ports with the soft3 genesis |
-| **[[cy/chroma/sense|sense]]** | mid-left · messages | the messenger — interaction with other neurons, files, robots | seed exists (`money_to_sense`, notices); grows into the inbox/outbox |
-| **[[cy/chroma/com|com]]** | bottom-centre · command | the commander — the one input of the agent: a line with completion, on a cli or under a screen; reads [[cy/specs/soul|soul]] on every ask | live (com world in cyb); the prompt of the cy cli |
-| **[[cy/chroma/time|time]]** | bottom-right · when | one screen: [[cy/chroma/log|log]] ← now → [[cy/chroma/plan|plan]] — the history of every interaction and the schedule of standing orders, the present in the middle | log live (`~/cyb/graph.log` *is* the log); plan seeded (mining standing order); the view to build |
-
-the centre, **spacetime**, is a slot and not an organ: it hosts whatever renders — the transcript in a terminal, a world in cyb.
-
-## unseen — what thinks
-
-| part | is | today |
+| organ | is | commands |
 |---|---|---|
-| **[[cy/specs/soma|soma]]** | mind and model: local inference, weights, silicon | live — soma kernel + honeycrisp, `? q` in com |
-| **glia** | the model runtime: local inference over the graph, the engine soma calls | own repository: [glia](https://github.com/cyberia-to/glia) |
-| **seer** | the proposer: finds the cyberlink worth making next and hands it to the neuron to sign | own repository: [seer](https://github.com/cyberia-to/seer) |
-| **[[cy/specs/soul|soul]]** | the declaration of the mind: one file defining processing when the agent is asked — which model, which dialect, what it may do unasked; soma executes it, ward enforces it | `~/cyb/soul` to define; soma settings are its embryo |
-| **[[cy/specs/ward|ward]]** | the enforcer of the soul: the permission boundary every runtime's act passes through — holds the caps, performs or refuses, prompts the neuron | live — the effect router; doctrine at [[cy/specs/ward|ward]] |
+| [[cy/specs/com\|com]] | the one input and the door to the other tools | `help`, `tools`, `install`, `cy TOOL` |
+| [[cy/specs/now\|now]] | the particle the agent stands on | `now`, `near` |
+| [[cy/specs/voice\|voice]] | turns links into a signed signal of the neuron | `link`, `bind` |
+| [[cy/specs/name\|name]] | an owned name resolving to a neuron | `name` |
+| [[cy/specs/sense\|sense]] | networks, delivery, mirrored histories, peers over radio, notices and messages | `net`, `deliver`, `mirror`, `wire`, `sense`, `tell` |
+| [[cy/specs/sigma\|sigma]] | balances, payments, rewards, referral, the sum, private notes | `balance`, `send`, `earn`, `rewards`, `refer`, `sum`, `token`, `notes` |
+| [[cy/specs/memory\|memory]] | the book: one durable graph of every neuron, and its files | `query`, `axons`, `state`, `snapshot`, `pull`, `put`, `get` |
+| [[cy/specs/log\|log]] | the past: the book in order | `log` |
+| [[cy/specs/plan\|plan]] | the future: schedules | `task schedule`, `schedules`, `enable`, `due` |
 
-## unseen — what it knows
+## behind — what thinks
 
-| part | is | today |
+| organ | is | commands |
 |---|---|---|
-| **[[cy/specs/state|state]]** | verified perception of external networks: every answer is a value **plus a tier** (T0 proof-verified · T1 anchor-verified · T3 unproven RPC, badged); one query IR, a proof-router, local verification over provider truth | doctrine written — [[cy/specs/state|state]] |
+| [[cy/specs/soma\|soma]] | the mind: durable tasks of a local model with tools | `task` |
+| [[cy/specs/soul\|soul]] | the robot's record and its declaration | `neuron`, `id`, `soul` |
+| [[cy/specs/ward\|ward]] | the authority and the outcome of every act | `neuron actions`, `result`, `pending`, `approve`, `deny` |
+| glia | the model runtime soma calls | its own repository, [[glia]] |
 
-## unseen — what it holds
+## behind — what it knows
 
-| part | is | today |
+| organ | is | commands |
 |---|---|---|
-| **[[cy/specs/vault|vault]]** | secrets and sleeping neurons: keys, mnemonics, TOTP | live — XChaCha20 under mnemonic + TOTP; sigma spends, vault holds and signs |
-| **[[cy/specs/body|body]]** | the physical body: silicon, sensors, energy, mining — telemetry and resources of the machine the robot lives on | live (default world: telemetry, zheng + seer miners, PUSSY/day) |
+| [[cy/specs/state\|state]] | sight into other networks, every answer with its tier | `see` |
+
+## behind — what it holds
+
+| organ | is | commands |
+|---|---|---|
+| [[cy/specs/vault\|vault]] | key files and the sealed vault of each neuron | `vault`, `neuron private-status` |
+| [[cy/specs/body\|body]] | the physical computer: readings, the prover, the seer | `body`, `mine` |
 
 ## banned words
 
-*wallet* → sigma · *face* → avatar (a cyb organ) · *the main config* → soul · *space, ad, ava, brain (as slot names)* → now, voice, name, memory
+wallet → sigma · face → avatar (an organ of cyb) · the main config → soul · time as an organ of cy → log and plan; their one view is cyb's · chroma, slot, grid in cy → cyb

@@ -5,50 +5,76 @@ alias: the agent contract, minimum agent, cy contract
 crystal-type: spec
 crystal-domain: cyber
 status: draft
+date: 2026-12-21
 ---
 # the agent
 
-## what cy is
+cy is the agent of a robot: it holds the robot's neurons and their keys, keeps one book of their signals, admits every act, answers questions with a local model, and runs the other tools of the stack. it has two faces over the same home: the command `cy`, whose commands are listed on the page of each organ and whose common rules are [[cy/specs/com|com]], and the Rust library `cy`, which the [[cyb]] application is built on. cyb is cy whose terminal interface is extended to a graphical one.
 
-cy is the mind over a neuron's book. the [[neuron]] and its [[cybergraph]] exist without cy: a book holds files, links, tokens and focus and speaks no language of its own. [[neural]] is what can be said over the book. cy is what says it: it reads, decides, proposes, speaks, keeps and holds, and it is the only thing in the stack that is smart.
+## terms
 
-three things follow.
+- robot — the agent of one home, `$HOME/cyb`. it has no key and is never an author.
+- neuron — the protocol subject: a key, a chain of signals, balances. a robot attaches any number of neurons.
+- prog — behaviour installed in a neuron; its execution is [[neuron/specs/README|neuron]]'s contract.
 
-- the book needs identity, never a mind. cy is optional to a book and never a dependency of it.
-- the language needs a book, never an agent. a dialect is defined without cy and executed by it.
-- a person at a shell can stand where the mind stands. cy reads the same [[cy/specs/soul|soul]], asks the same [[cy/specs/ward|ward]] and writes the same signals as a model does.
+## the library
 
-## the boundary
+one crate, `cy`, with one module per organ of the [[cy/specs/anatomy|anatomy]]: `com`, `now`, `voice`, `name`, `sense`, `sigma`, `memory`, `soul`, `ward`, `state`, `vault`, `body`, `soma`; the reflexes are rune programs it carries. the command is a thin binary over `com`. cyb calls the library and nothing below it for anything an organ does. the API of a version is the rustdoc of its tag; a change to a public item follows semver. a feature `mind` carries soma and the model runtime and is on by default; with it off, the crate builds without [[glia]].
 
-cy works over ssh with no display. an organ that needs a screen, a camera or a speaker belongs to [[cyb]], which is cy with a body: the eyes, the ears and the pictures. the other side of the line is the stack below: cy depends on the book and the language and on nothing above; no organ of cy may require [[soft3]] to be reachable to start (the wire is optional, the book is not).
+## reflexes
 
-## the minimum agent
+a reflex is a [[rune]] program the agent runs when an event happens, as an unasked act within the declaration of [[cy/specs/soul|soul]]. an agent that must be programmed before its first useful day is not an agent, so cy ships four, and the owner may replace or switch off any of them.
 
-the smallest cy that is an agent and not a wallet or a database, in the order it comes alive:
+| reflex | on | does |
+|---|---|---|
+| `file` | a file is put into the book | asks soma for the words it means and links the file to them |
+| `question` | a message that is a question reaches a neuron | asks soma with the neuron's now and links the answer back to the asker |
+| `epoch` | an epoch closes | settles the rewards of the body's tickets and links |
+| `follow` | a follow arrives | answers with the address record: ANTENNA and SOCKET of this robot |
 
-1. a key and a name: a [[neuron]] with its [[cy/specs/vault|vault]] sealed under a secret.
-2. a declaration: a [[cy/specs/soul|soul]] naming a model, the dialects it may speak and what it may do unasked; [[cy/specs/ward|ward]] enforces it.
-3. an input: [[cy/chroma/com|com]], one line with completion.
-4. a mind: [[cy/specs/soma|soma]] answers a question over the book, calling a model through glia, and links the answer back.
-5. a signal out: [[cy/chroma/voice|voice]] forms it, [[cy/chroma/sense|sense]] sends it.
-6. a balance and a history: sigma shows what the agent holds, [[cy/chroma/log|log]] records what it did.
-7. a next move: seer proposes the cyberlink worth making; [[cy/chroma/plan|plan]] holds the standing orders.
+| command | needs | prints |
+|---|---|---|
+| `reflex` · `reflex list` | — | `name state event source`, state `on` or `off`, source `builtin` or a path |
+| `reflex on NAME` · `reflex off NAME` | — | `NAME STATE` |
 
-where each stands today is in [anatomy](anatomy.md). the inference path (steps 3 to 4) and the vault, log and body are live; the soul as a file, sense as a full inbox and voice as a signal former are to build.
+| path | is | cy writes it |
+|---|---|---|
+| `~/cyb/reflexes/NAME.rune` | a reflex of the owner; it replaces the builtin of the same name | never |
 
-## the standard reflexes (proposed)
+## CY-AGENT-1 · cy needs no display
 
-an agent that must be programmed before its first useful day is not an agent. cy ships with a set of reflexes, rune cells the owner may replace or extend:
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-AGENT-1.1 | positive | a Linux machine over ssh, `DISPLAY` and `WAYLAND_DISPLAY` unset | the cases of every page run | none fails for want of a display |
+| CY-AGENT-1.2 | negative | the `cy` binary's crate | `cargo tree -e normal --prefix none` | no line names bevy, winit, wry, mir or prysm |
 
-- a new file arrives: classify it, link it to the words it means.
-- a question is asked: read the soul, ask soma, link the answer.
-- an epoch closes: collect the tickets the body mined and settle them.
-- a follow arrives: answer with the address record.
+## CY-AGENT-2 · cy depends on nothing above it
 
-the set is not built. its shape is a contract the [[neural]] dialects must be able to express.
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-AGENT-2.1 | negative | the crate `cy` | `cargo tree -e normal` | no package comes from the cyb repository |
+| CY-AGENT-2.2 | positive | the cyb application | `cargo tree -e normal` | it holds `cy`; cyb has no module of its own that signs, pays, admits acts or opens the book |
 
-## open
+## CY-AGENT-3 · the network is never required
 
-- soma may become a product of its own when it can run over a book that has no cy in it; the ladder then gains a rung between the language and the agent, and cy becomes the self that signs.
-- ward is enforced by cy today; whether "what may be done" is itself a dialect of neural is undecided.
-- the code home: `cyb/cli` and `cyb/crates/cyb/src/bin/cy.rs` until the specs settle.
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-AGENT-3.1 | positive | no network entry, no connection | `neuron create alice`, `link a b`, `query`, `log` | each exits 0 |
+
+## CY-AGENT-4 · cy and cyb share one home
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-AGENT-4.1 | positive | one home | `cy link a b`, then cyb opens | cyb shows the link |
+| CY-AGENT-4.2 | positive | one home | a question asked in cyb's chat | `cy task list` holds its task with its status |
+| CY-AGENT-4.3 | positive | one home, cyb open | `cy link a b` | exits 0 or 1 with an error; the book stays whole |
+
+
+## CY-AGENT-5 · reflexes act unasked within the declaration
+
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-AGENT-5.1 | positive | `reflex on file`, `signal = true` unasked, a model | `put note.txt` holding "cats purr" | a signal of the selected neuron links the file's particle to `cat` or `purr` |
+| CY-AGENT-5.2 | negative | the default declaration | the same | the link act is `pending`; nothing is linked until `neuron approve` |
+| CY-AGENT-5.3 | positive | `~/cyb/reflexes/file.rune` | `reflex` | the row `file` has that path as its source |
+| CY-AGENT-5.4 | positive | `reflex off follow` | a follow arrives | no answer is sent |

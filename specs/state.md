@@ -1,83 +1,55 @@
 ---
 title: state
-tags: cy, core
-alias: cy state, state access, state-query, proof-router
-crystal-type: reference
-crystal-domain: cyb
+tags: cy, spec, core
+alias: cy state, state access, state-query, proof-router, cy/specs/state
+crystal-type: spec
+crystal-domain: cyber
+status: draft
+date: 2026-12-21
 ---
-# state — how the robot reads external truth
+# state
 
-part of the [[cy/specs/anatomy|anatomy]] (senses layer — the robot's verified sight into other networks). the notes below are the working doctrine for cyb's access to external network state.
+state is the agent's sight into other networks: it asks a network for an object and checks the answer itself where it can. every answer carries a tier that says how far it was checked, and the tier is never hidden. the command `see` asks; [[cy/specs/sigma|sigma]] uses it for balances held on other networks.
 
-## the task
+## terms
 
-build a browser whose access to state is better than a wallet's and better than RPC.
-core in Rust. not the provider's truth — local verification. where verification is impossible, that fact is visible.
+- family — how a network fixes its tip: `bitcoin`, `ethereum`, `opstack`, `soft3`, or `rpc` for a network with no light client.
+- object — what is asked of the tip: `coin`, `account`, `slot`, `name`, `blob`, `channel`.
+- tier — `T0`: consensus and proof checked here; `T1`: the anchor checked on a T0 network, the leaf conditional; `T3`: an RPC answer with no proof.
+- route — the method for one object on one family: compact filters or utreexo for a bitcoin coin, EIP-1186 for an ethereum account and slot, the output root for an opstack account, a BAO proof for a blob. no route, no tier above T3.
 
-## the principle
+## commands
 
-every answer to a query is a value **plus a tier**:
-
-- **T0** — we verified consensus and proof ourselves
-- **T1** — we verified the anchor on a T0 chain ourselves; execution/leaf is conditional
-- **T3** — data from an RPC, no proof
-
-the tier never hides. T0 and T1 are the product. T3 is an admission with a badge — not "network support".
-
-## two axes, not seven "states"
-
-the mess came from putting LN, RGB, names and CIDs next to "blockchains". these are different axes.
-
-**consensus family** — how the tip is fixed:
-
-| family | tip | already exists |
+| command | needs | prints |
 |---|---|---|
-| Bitcoin UTXO | headers + filters / utreexo | rust-bitcoin, Floresta, BDK |
-| Ethereum | beacon sync committee | Helios, Alloy, revm |
-| OP-Stack | L2 state against L1 output | Helios opstack, op-reth as option |
-| the rest (Tron, BNB, Solana, Arb/Orbit…) | no rust-light yet | T3 adapter only |
+| `see LOC OBJECT [AT]` | a network for LOC | `value tier at`; with `--proof` the proof as hex on a second line |
+| `see routes` | — | `family object route tier` |
 
-**object** — what is asked of that tip:
-
-coin · channel · CSV contract · account+storage · name · blob.
-
-the family gives the way to prove. the object gives the shape of the query.
-a name and a CID are not "more chains": they are pointers that resolve into an object on a family.
-
-## state-query
-
-one IR for everything. external RPCs and p2p collapse into it.
+## formats
 
 ```
 Query  { family, loc, object, at? }
 Answer { value, proof?, tier, at }
 ```
 
-`loc` — network or anchor (btc, eth, base, alice.btc, cid).
-`object` — outpoint, account, slot, seal, invoice, zonefile, blob.
-no tier in the answer — the answer is invalid.
+`loc` is a network or an anchor (`btc`, `eth`, `base`, `alice.btc`, a particle). an answer with no tier is invalid and is not shown.
 
-## proof-router
+## CY-STATE-1 · every answer has its tier
 
-not a pile of clients in the UI. a router: object + family → verification method.
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-STATE-1.1 | positive | an ethereum light client synced to the beacon | `see eth account 0xABC…` | the balance with tier `T0` |
+| CY-STATE-1.2 | positive | a network of family `rpc` | `see tron account T…` | the value with tier `T3` |
+| CY-STATE-1.3 | negative | an RPC answer that claims a proof which does not verify | it is received | it is shown as `T3`, never as `T0` |
 
-examples: compact filter / utreexo leaf; EIP-1186 account+storage; OP output root; RGB consignment; DNSSEC (BIP-353); BNS zonefile against the Stacks→BTC anchor.
+## CY-STATE-2 · a T0 answer is repeatable without a server of ours
 
-no route with a proof → T3 only, or refusal.
-a new protocol = a new route, not a new architecture.
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-STATE-2.1 | positive | a `T0` answer with `--proof` | the proof is checked on another machine against the same tip | it verifies |
 
-## take, write, refuse
+## CY-STATE-3 · no route, no claim
 
-**take** verification, don't reinvent chains: rust-bitcoin, miniscript, BDK, Floresta, LDK, rgb-std, Helios (+opstack), Alloy, revm, BNS/BIP-353 resolution, content by CID.
-
-**write** the glue: the IR, the router, one proof store, the tier badge, name→object, CSV as an object on the Bitcoin family.
-
-**refuse**: no own Core, EVM, Agave, Trongrid.
-TAP/LND (Go) — outside the process, never in the core.
-bitcoin forks and the museum (Omni, XCP, inscriptions) — an object decoder, not a new family, until a consensus module exists.
-
-## the criterion
-
-the address bar opens an object and shows why it can be trusted.
-a T0/T1 verification can be repeated without our server.
-best access on the market is not the number of networks — it is the maximal share of queries closed by a proof, on one rust core.
+| case | kind | given | when | then |
+|---|---|---|---|---|
+| CY-STATE-3.1 | negative | an object with no route on its family and no RPC configured | `see` | status 1; stderr names the missing route |
